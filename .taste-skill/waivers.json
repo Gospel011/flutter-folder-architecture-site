@@ -1,0 +1,7 @@
+[
+ {
+  "check": "moment-none",
+  "target": "(the page)",
+  "reason": "Every section carries its own explanatory loop (files landing in lib/, sessions, cycles, enum index shift); the owner asked that all motion explain the skill, so the decorative liquid-type moment was removed on purpose."
+ }
+]

@@ -4,7 +4,58 @@ Goes with [copy.md](copy.md). Nine references: four from Inspo, five from
 Awwwards (2026 nominees). Each one says which part of our page it informs.
 These are for composition and ideas. Don't copy their branding.
 
-## Proposed direction: "the map of `lib/`"
+## Direction, v2 (12 Dec 2026): "files find their place"
+
+Replaces v1 ("the map of `lib/`", warm paper and an editorial serif). After
+the first mock the brief changed:
+
+- **Dark first, light too.** The page follows the system setting, with a
+  toggle (system, dark, light) in the nav. Near-black `#0d1015` with one
+  Flutter-sky accent `#54c5f8`; the light theme uses `#f6f7f9` and Flutter
+  blue `#0175c2`.
+- **Bold hero that stands out at once.** A big, centred, three-line
+  headline (Raycast's composition), with the last words in the accent.
+- **A rounded but plain typeface.** Rubik (softly rounded corners, not
+  playful) for everything, JetBrains Mono for paths and commands. No display
+  serif, nothing fancy.
+- **Keep the folder-tree component.** It's still the page's proof, in the
+  hero and as the clickable `payments/` tree.
+- **Motion that explains.** Every animation shows what a feature does:
+  - Hero: the payments feature's files float around the headline, out of
+    place, then fly into their folders in the tree, and the cycle check
+    passes.
+  - Problem: the same request in session 1 and session 2 lands in a
+    different layout each time.
+  - Each feature card plays a short loop of its own behaviour: the agent
+    detecting the layout, asking its questions in one message, writing
+    `AGENTS.md`, renaming folders for MVVM, MVC or Clean, breaking an import
+    cycle, swapping the fake data source for the API.
+  - Restraint: a `dialogs/` folder appears only when the third dialog file
+    arrives.
+  - dart-enums: a value is added to the enum; the row stored by `.index` now
+    reads the wrong status, the row stored by `localName` doesn't.
+  - Usage: the four example prompts are typed into the agent, one at a time.
+  Every loop rests under reduced motion and has a pause button.
+- **Not this time:** Sourcegraph's dark, code-first look (reference 3). It's
+  a fair page, but not the direction.
+
+### New references (v2)
+
+- **Raycast** <https://raycast.com>: dark, a centred bold two-line headline,
+  one colour used only as light behind the words. Take the composition and
+  the single glow.
+  ![Raycast](https://0nme3pk5am3urwa9.public.blob.vercel-storage.com/captures/raycast-com/hero.1440.webp?v=1777662025)
+- **Copilot Money** <https://copilot.money>: rounded bold sans, centred,
+  with labelled pills floating around the headline. Our pills are the files
+  of a feature, and they land in the tree instead of floating forever.
+  ![Copilot Money](https://0nme3pk5am3urwa9.public.blob.vercel-storage.com/captures/copilot-money/hero.1440.webp?v=1779109530)
+- **Design Maestro** <https://designmaestro.io/>: the product window
+  directly under a short centred hero, lit by a soft border glow. Take that
+  for the editor window.
+- **Resend** <https://resend.com>: restraint on a dark page; a big headline,
+  two plain buttons, nothing else above the fold.
+
+## Direction, v1 (superseded): "the map of `lib/`"
 
 The page's best proof is a file tree, so the design builds around it.
 
