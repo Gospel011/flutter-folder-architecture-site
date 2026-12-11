@@ -75,7 +75,7 @@ h1, h2, h3 { font-weight: var(--display-weight); }
 
 /* ------------------------------------------------------------------ hero */
 .hero--fly { text-align: center; overflow: hidden; }
-.hero--fly::before { content: ""; position: absolute; inset: auto 0 -20% 0; height: 70%; pointer-events: none;
+.hero--fly::before { content: ""; position: absolute; inset: auto 0 0 0; height: 60%; pointer-events: none;
   background: radial-gradient(50% 60% at 50% 100%, var(--glow), transparent 70%); }
 .hero--fly > .wrap { position: relative; z-index: 1; height: 100%; }
 .hero--fly > .wrap > .hero-text { display: flex; flex-direction: column; height: 100%; }
@@ -217,7 +217,8 @@ h1, h2, h3 { font-weight: var(--display-weight); }
 .folder-note li { animation: rise .35s both; animation-delay: calc(var(--i) * 70ms); }
 @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .folder-note li { animation: none; } }
-@media (max-width: 1023px) { #structure .win__body { grid-template-columns: minmax(0, 1fr); } #structure .win__pane + .win__pane { display: none; } }
+@media (max-width: 1023px) { #structure .win__body { grid-template-columns: minmax(0, 1fr); } #structure .win__pane + .win__pane { border-left: 0; border-top: 1px solid var(--line); } }
+@media (max-width: 639px) { #structure .win__pane + .win__pane { display: none; } }
 
 /* ------------------------------------------------------------------ restraint */
 .rs { position: relative; min-height: 236px; }
@@ -248,7 +249,7 @@ h1, h2, h3 { font-weight: var(--display-weight); }
 .prompt-btn:hover { color: var(--ink); }
 .prompt-btn[aria-pressed="true"] { color: var(--ink); border-color: color-mix(in oklab, var(--accent) 50%, transparent); background: color-mix(in oklab, var(--accent) 8%, transparent); }
 .prompt-btn:focus-visible { outline: 2px solid var(--action); }
-.agent .win__body { grid-template-columns: minmax(0, 1fr); min-height: 380px; }
+.agent .win__body { grid-template-columns: minmax(0, 1fr); min-height: 460px; }
 .agent-input { display: flex; align-items: center; gap: 4px; min-height: 52px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line-strong); font: 400 16px/1.4 var(--font-text); }
 .agent-input .caret { flex: none; width: 2px; height: 18px; background: var(--accent); animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
@@ -270,7 +271,12 @@ h1, h2, h3 { font-weight: var(--display-weight); }
 }
 @media (max-width: 639px) {
   .fcards { grid-template-columns: minmax(0, 1fr); gap: var(--s-3); }
-  .fpanel { height: 176px; }
+  .fpanel { height: 224px; }
+  /* three cards run past one phone screen: the section takes exactly two screens */
+  main > #features, main > #rules { --hm: 2; }
+  .fcard { padding: var(--s-4); gap: var(--s-2); }
+  .fcard p { font-size: 15px; }
+  #structure .win, #structure .win__body { height: auto; }
   .win__body, .enum-demo .win__body { grid-template-columns: minmax(0, 1fr); }
   .win__pane + .win__pane { border-left: 0; border-top: 1px solid var(--line); }
   .hero .win__pane + .win__pane, .enum-demo .win__pane:first-child { display: none; }
@@ -284,7 +290,8 @@ h1, h2, h3 { font-weight: var(--display-weight); }
   .tree-btn { min-height: 44px; display: flex; align-items: center; white-space: normal; }
   .swap > .tree + .tree { inset: 20px 22px; }
   .close-cmd .cmd { display: none; }
-  .agent .win__body { min-height: 300px; }
+  .agent .win__body { min-height: 0; }
+  .prompt-btn { padding: 12px 16px; font-size: 16px; }
 }
 </style>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -416,14 +423,13 @@ h1, h2, h3 { font-weight: var(--display-weight); }
     </div>
   </section>
 
-  <!-- FEATURES: six cards, each panel plays what the feature does -->
-  <section class="section g2" id="features" aria-labelledby="features-h">
+  <!-- FEATURES: two sections of three cards, each panel plays what the feature does -->
+  <section class="section" id="features" aria-labelledby="features-h">
     <div class="wrap">
-      <div class="group">
-        <div class="section-head">
-          <h2 id="features-h">What the skill teaches your agent. <span class="muted">Six habits it keeps in every session.</span></h2>
-        </div>
-        <div class="fcards">
+      <div class="section-head">
+        <h2 id="features-h">How the skill learns your project. <span class="muted">It reads before it writes.</span></h2>
+      </div>
+      <div class="fcards">
           <article class="fcard">
             <span class="label">Existing projects</span>
             <h3>It follows the architecture you already have</h3>
@@ -470,7 +476,14 @@ h1, h2, h3 { font-weight: var(--display-weight); }
               </div>
             </div>
           </article>
-        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="rules" aria-labelledby="rules-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="rules-h">Rules for patterns, imports and unfinished APIs. <span class="muted">It keeps them in every feature.</span></h2>
       </div>
       <div class="fcards">
         <article class="fcard">
@@ -661,15 +674,16 @@ h1, h2, h3 { font-weight: var(--display-weight); }
   <!-- USAGE: the four prompts, typed one at a time -->
   <section class="section" id="usage" aria-labelledby="usage-h">
     <div class="wrap">
-      <div class="section-head">
-        <h2 id="usage-h">Ask your agent in plain words. <span class="muted">The skills load on their own.</span></h2>
-      </div>
       <div class="grid grid--top" data-usage>
-        <div class="span-5 prompts" role="group" aria-label="Example requests">
+        <div class="span-5 stack-5">
+          <h2 id="usage-h">Ask your agent in plain words</h2>
+          <p class="muted">There's no command to learn. The skills load when a request is about folders, features or enums.</p>
+          <div class="prompts" role="group" aria-label="Example requests">
           <button class="prompt-btn" type="button" aria-pressed="true">Set up the folder structure for a new Flutter app.</button>
           <button class="prompt-btn" type="button" aria-pressed="false">Add a payments feature with a bloc and a repository.</button>
           <button class="prompt-btn" type="button" aria-pressed="false">Where should this LocationService go?</button>
           <button class="prompt-btn" type="button" aria-pressed="false">Add a status enum to the order model and store it in the database.</button>
+          </div>
         </div>
         <div class="span-7 start-6"><div data-ui class="win agent" aria-live="polite">
           <div class="win__bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>your agent</span><span class="grow"></span><span class="chip chip--accent" data-skill-name>flutter-folder-architecture</span></div>
@@ -826,13 +840,13 @@ tree.addEventListener('click', (e) => {
   ];
   let cur = 0, timers = [], auto = null, vis = false;
   const clear = () => { timers.forEach(clearTimeout); timers = []; };
-  const show = (k) => {
+  const show = (k, now) => {
     clear(); cur = k;
     btns.forEach((b, j) => b.setAttribute('aria-pressed', String(j === k)));
     const text = btns[k].textContent, [name, lines] = runs[k];
     skill.textContent = name;
     out.replaceChildren(...lines.map((l) => Object.assign(document.createElement('span'), { textContent: l })));
-    if (reduce) { typed.textContent = text; out.querySelectorAll('span').forEach((s) => s.classList.add('on')); return; }
+    if (reduce || now) { typed.textContent = text; out.querySelectorAll('span').forEach((s) => s.classList.add('on')); return; }
     typed.textContent = '';
     [...text].forEach((ch, j) => timers.push(setTimeout(() => { typed.textContent += ch; }, j * 22)));
     const done = text.length * 22 + 300;
@@ -840,8 +854,8 @@ tree.addEventListener('click', (e) => {
   };
   const cycle = () => { clearInterval(auto); auto = null; if (vis && !reduce) auto = setInterval(() => show((cur + 1) % btns.length), 6000); };
   btns.forEach((b, k) => b.addEventListener('click', () => { show(k); clearInterval(auto); auto = null; }));
-  new IntersectionObserver(([e]) => { const was = vis; vis = e.isIntersecting; if (vis && !was) show(cur); cycle(); }, { threshold: 0.4 }).observe(box);
-  show(0);
+  new IntersectionObserver(([e]) => { vis = e.isIntersecting; cycle(); }, { threshold: 0.4 }).observe(box);
+  show(0, true);
 })();
 </script>
 <script type="module" src="assets/system.js"></script>
