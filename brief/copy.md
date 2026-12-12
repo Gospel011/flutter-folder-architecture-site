@@ -232,7 +232,7 @@ Legal line: © 2026 Gospel011 · MIT licensed
   `core/`. The page says exactly that.
 - **No social proof section.** None exists yet.
   `[NEED: GitHub stars, install count from skills.sh, or a quote from a user]`
-  would unlock one. Add it under the hero when you have it.
+  would make one possible. Add it under the hero when you have it.
 - **No "works with every agent" claim.** The README names eight agents
   "and others", and the copy says the same.
 
