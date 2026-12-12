@@ -271,7 +271,7 @@ h1, h2, h3 { font-weight: var(--display-weight); }
 }
 @media (max-width: 639px) {
   .fcards { grid-template-columns: minmax(0, 1fr); gap: var(--s-3); }
-  .fpanel { height: 224px; }
+  .fpanel { height: 244px; }
   /* three cards run past one phone screen: the section takes exactly two screens */
   main > #features, main > #rules { --hm: 2; }
   .fcard { padding: var(--s-4); gap: var(--s-2); }
@@ -284,6 +284,9 @@ h1, h2, h3 { font-weight: var(--display-weight); }
   .hero-cta .cmd { display: none; }
   .tree .row-b .chip { display: none; }
   .logo-long { display: none; }
+  /* no bottom bar: the phone nav keeps the logo and the menu; the copy button is in the hero, the menu and the close */
+  .nav:not(.is-open) .nav__actions { display: none; }
+  .nav:not(.is-open) .nav__actions + .nav__toggle { margin-left: auto; }
   main > section > .wrap > .fill { flex: none; }
   .win .tree > div, .tree-file, .enum-code div { white-space: normal; overflow-wrap: anywhere; flex-wrap: wrap; height: auto; }
   .slot { height: auto; min-height: 26px; white-space: normal; overflow-wrap: anywhere; }
@@ -722,10 +725,6 @@ h1, h2, h3 { font-weight: var(--display-weight); }
     </div>
   </div>
 </footer>
-
-<nav class="actionbar" aria-label="Quick actions">
-  <button class="btn btn--primary" type="button" data-copy>Copy install command</button>
-</nav>
 
 <script>
 const CMD = 'npx skills add Gospel011/flutter-folder-architecture --skill "*"';
