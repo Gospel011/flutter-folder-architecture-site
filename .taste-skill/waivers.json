@@ -13,5 +13,15 @@
   "check": "cut-text",
   "target": "span.cmd__text",
   "reason": "The owner asked for each install command to stay on one line and end in an ellipsis when it does not fit; the whole line is a copy button that copies the full command, and its title shows it in full."
+ },
+ {
+  "check": "overlap-text",
+  "target": "svg.copy-ic__copy",
+  "reason": "The command is cut with an ellipsis at the owner's request; the checker measures the full, uncut text under the copy icon. Measured at 1100: the visible text ends at 430px and the icon starts at 442px, so nothing overlaps."
+ },
+ {
+  "check": "overlap-text",
+  "target": "div.hero-text.grid > div.hero__art",
+  "reason": "Same ellipsis false positive as the copy icon: from 1024 to 1279 the hero window takes one more column, and the checker extends the full, uncut install command under it. The command is cut with an ellipsis inside its own column, which ends before the window's column begins."
  }
 ]

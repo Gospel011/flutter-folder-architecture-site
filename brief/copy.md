@@ -233,7 +233,9 @@ Legal line: © 2026 Gospel011 · MIT licensed
 
 ## Meta
 
-- Title: Flutter Folder Architecture: Agent Skills for Flutter and Dart
-- Description: Open-source skills that teach your coding agent your Flutter
-  folder architecture, keep features free of import cycles, and handle Dart
-  enums safely. Works with Claude Code, Cursor, Codex and more.
+- Title: Flutter Folder Structure Skills for AI Coding Agents (52 characters;
+  leads with the phrase people search, "Flutter folder structure")
+- Description: Open-source Agent Skills that teach Claude Code, Cursor and
+  Codex your Flutter folder structure, block import cycles and store Dart
+  enums safely. (145 characters, so search results show it whole)
+- Share image: share.jpg, 1200×630, the hero in the dark theme.

@@ -3,18 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Flutter Folder Architecture: Agent Skills for Flutter and Dart</title>
-<meta name="description" content="Open-source skills that teach your coding agent your Flutter folder architecture, keep features free of import cycles, and handle Dart enums safely. Works with Claude Code, Cursor, Codex and more.">
+<title>Flutter Folder Structure Skills for AI Coding Agents</title>
+<meta name="description" content="Open-source Agent Skills that teach Claude Code, Cursor and Codex your Flutter folder structure, block import cycles and store Dart enums safely.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Flutter Folder Architecture: Agent Skills for Flutter and Dart">
+<meta property="og:title" content="Flutter Folder Structure Skills for AI Coding Agents">
+<meta property="og:site_name" content="Flutter Folder Architecture">
+<meta property="og:url" content="https://gospel011.github.io/flutter-folder-architecture-site/">
 <meta property="og:description" content="Teach your coding agent where Flutter files belong, and keep it there in every session.">
-<meta property="og:image" content="share.jpg">
+<meta property="og:image" content="https://gospel011.github.io/flutter-folder-architecture-site/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Flutter Folder Architecture page: an agent adds a payments feature and its files land in lib/features/payments">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://gospel011.github.io/flutter-folder-architecture-site/share.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f3f0e8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a1917" media="(prefers-color-scheme: dark)">
-<!-- <link rel="canonical" href="https://[the site's domain]/"> -->
+<link rel="canonical" href="https://gospel011.github.io/flutter-folder-architecture-site/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Flutter Folder Architecture", "alternateName": "flutter-folder-architecture", "description": "Open-source Agent Skills that teach Claude Code, Cursor and Codex your Flutter folder structure, block import cycles and store Dart enums safely.", "url": "https://gospel011.github.io/flutter-folder-architecture-site/", "applicationCategory": "DeveloperApplication", "applicationSubCategory": "Agent Skills", "operatingSystem": "macOS, Windows, Linux", "license": "https://opensource.org/licenses/MIT", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Gospel011", "url": "https://github.com/Gospel011"}, "sameAs": ["https://github.com/Gospel011/flutter-folder-architecture"], "image": "https://gospel011.github.io/flutter-folder-architecture-site/share.jpg", "keywords": "Flutter folder structure, Flutter project architecture, feature-first, Dart enums, Agent Skills, Claude Code, Cursor, Codex"}</script>
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
 <!-- the visitor's theme choice before the first paint: system (no attribute), dark or light -->
@@ -379,6 +386,75 @@ h1, h2, h3 { text-wrap: balance; }
   .nav:not(.is-open) .nav__actions { display: none; }
   .nav:not(.is-open) .nav__actions + .nav__toggle { margin-left: auto; }
 }
+/* a small laptop (1024-1279): the hero window, the problem panel and the enum code get less room
+   than their paths and lines need at 1280 and up, so each gives a little */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .hero .ide { font-size: 12px; }
+  .hero .ide__body { grid-template-columns: 206px minmax(0, 1fr); }
+  .hero .ide__log .mid { display: none; }
+  .hero .ide__main { padding-right: 32px; }
+  .hero .ide__ask { font-size: 13px; }
+  #problem .problem-panel { grid-column: 6 / span 7; padding: var(--s-5); }
+  .wrong .ide__tree { font-size: 12.5px; }
+  .wrong .ide:not(.sessions) .ide__tree .chip { display: none; }
+  .code { font-size: 12px; padding: 20px 22px; }
+  .hero .hero__art { grid-column: 6 / span 7; }
+  .hero .ide__note { display: none; }
+  #enums .enum-box { grid-column: 6 / span 7; }
+}
+/* the hero's secondary link sits on the column line when it wraps under the main button */
+.hero .btn-row > .btn--secondary { padding-inline: 0; }
+/* the nav's words need about 1150px beside the logo and the buttons; below that they ran under the
+   GitHub link. So 1024-1151 takes the tablet nav (the main button in the bar, the words in the menu):
+   the kit's own rules for 1023 and below, repeated here for this range. */
+@media (min-width: 1024px) and (max-width: 1151px) {
+  .nav__links, .nav__actions { display: none; }
+  /* the menu button takes the secondary button's look on a 44px tap area */
+  .nav__toggle {
+    display: inline-grid; place-items: center; margin-left: auto; width: 44px; height: 44px; border-radius: var(--r-btn);
+    border: 1px solid var(--line-strong); background: transparent; color: var(--ink); cursor: pointer; flex: none;
+  }
+  .nav.is-open .nav__links {
+    display: flex; flex-direction: column; position: fixed; top: var(--nav); left: 0; right: 0; bottom: 0;
+    padding: var(--s-4) var(--gut) calc(var(--btn-h) * 2 + 56px); background: var(--bg); overflow-y: auto; gap: 0;
+  }
+  .nav.is-open .nav__item { display: grid; grid-template-columns: 1fr auto; height: auto; border-bottom: 1px solid var(--line); }
+  .nav.is-open .nav__link { height: 56px; padding: 0; font-size: 20px; background: none; }
+  .nav.is-open .nav__link[aria-current="page"]::after { left: 0; right: auto; width: 24px; bottom: 10px; }
+  .nav.is-open .nav__link::before { display: none; }
+  .nav.is-open .nav__link .chev { display: none; }
+  .nav.is-open .nav__expand {
+    display: inline-grid; place-items: center; width: 44px; height: 56px; border: 0; background: none; color: var(--ink); cursor: pointer;
+  }
+  .nav__expand svg { width: 16px; height: 16px; transition: transform var(--dur) var(--ease); }
+  .nav__item.is-expanded .nav__expand svg { transform: rotate(180deg); }
+  .nav.is-open .nav__menu {
+    position: static; grid-column: 1 / -1; display: none; opacity: 1; visibility: visible; transform: none;
+    box-shadow: none; border: 0; padding: 0 0 var(--s-4);
+  }
+  .nav.is-open .nav__item.is-expanded .nav__menu { display: block; }
+  .nav.is-open .nav__menu :is(.container, .wrap) { width: 100%; }
+  .nav.is-open .nav__menu .grid { row-gap: var(--s-4); }
+  /* menu cards become plain rows in the sheet (their title and line), the picture panel hidden */
+  .nav.is-open .menu-card { display: grid; gap: var(--s-1); padding: var(--s-2) 0; }
+  .nav.is-open .menu-card .panel { display: none; }
+  .nav.is-open .nav__actions {
+    display: grid; gap: var(--s-2); position: fixed; left: 0; right: 0; bottom: 0; z-index: 51;
+    padding: var(--s-4) var(--gut) calc(var(--s-4) + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line);
+  }
+  .nav.is-open .nav__actions .btn { width: 100%; height: 48px; font-size: var(--t-body); }
+  /* a text action (Sign in, a phone line) under the buttons, centred at their height */
+  .nav.is-open .nav__actions .nav__link { display: inline-flex; order: 2; justify-content: center; height: var(--btn-h); font-size: var(--t-body); }
+  body.nav-locked { overflow: hidden; }
+}
+/* a tablet and a phone (1023 and below, ST-15): the main button stays in the bar, at the right line
+   with the menu button 12px after it; the plain words go to the sheet */
+@media (min-width: 1024px) and (max-width: 1151px) {
+  .nav__bar { gap: var(--s-3); }
+  .nav:not(.is-open) .nav__actions { display: flex; margin-left: auto; }
+  .nav:not(.is-open) .nav__actions > :not(.btn--primary) { display: none; }
+  .nav:not(.is-open) .nav__actions + .nav__toggle { margin-left: 0; }
+}
 </style>
 </head>
 <body>
@@ -471,8 +547,8 @@ h1, h2, h3 { text-wrap: balance; }
                 <span class="ok" data-hero="1"><span class="pre">features/payments/</span><span class="mid">presentation/screens/</span>checkout_screen.dart</span>
                 <span class="ok" data-hero="2"><span class="pre">features/payments/</span><span class="mid">application/</span>payments_bloc.dart</span>
                 <span class="ok" data-hero="3"><span class="pre">features/payments/</span><span class="mid">data/repositories/</span>payments_repository.dart</span>
-                <span class="ok" data-hero="4"><span class="pre">features/payments/</span>data/data_sources/remote/fake_payments_remote_data_source.dart</span>
-                <span class="ok" data-hero="5"><span class="pre">test/features/payments/</span>application/payments_bloc_test.dart</span>
+                <span class="ok" data-hero="4"><span class="pre">features/payments/</span><span class="mid">data/data_sources/remote/</span>fake_payments_remote_data_source.dart</span>
+                <span class="ok" data-hero="5"><span class="pre">test/features/payments/</span><span class="mid">application/</span>payments_bloc_test.dart</span>
               </div>
               <p class="ide__note">No <code>services/</code> folder and no use-case layer: the repository caches cards, so it earns its place.</p>
             </div>
@@ -497,7 +573,7 @@ h1, h2, h3 { text-wrap: balance; }
           <p class="t-lead">Ask for a payments feature and you get a <code>services/</code> folder next to your <code>features/</code>, a repository that only forwards calls, and a <code>core/</code> file that imports a feature.</p>
           <p>The next session picks a different layout. The code still compiles, and the project gets harder to find your way around.</p>
         </div>
-        <div class="span-6 start-7 lit wrong" role="img" aria-label="The same request without and with the skill. Without it, session 1 adds a services folder, a forwarding repository and a core import of the cart feature, and session 2 picks another layout again. With it, everything sits in lib/features/payments in every session">
+        <div class="span-6 start-7 lit wrong problem-panel" role="img" aria-label="The same request without and with the skill. Without it, session 1 adds a services folder, a forwarding repository and a core import of the cart feature, and session 2 picks another layout again. With it, everything sits in lib/features/payments in every session">
           <div class="ide sessions" aria-hidden="true" data-steps="2" data-ms="2800">
             <div class="ide__bar"><span><i></i><i></i><i></i></span><span>without the skill</span><span class="grow"></span><span class="tabs-mini"><span>Session 1</span><span>Session 2</span></span></div>
             <div class="ide__body">
@@ -935,7 +1011,19 @@ document.querySelectorAll('[data-steps]').forEach((el) => {
                         : '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5h2v9H3zM7 1.5h2v9H7z" fill="currentColor"/></svg>';
   btn.innerHTML = icon(false);
   btn.addEventListener('click', () => { paused = !paused; btn.innerHTML = icon(paused); btn.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation'); run(); });
-  (el.tagName === 'UL' ? el.closest('.waits-box') : el).appendChild(btn);
+  const host = el.tagName === 'UL' ? el.closest('.waits-box') : el;
+  /* a pause button must not sit inside aria-hidden content: move the hiding down to the panel's
+     other parts so screen readers can reach the button */
+  const hid = host.closest('[aria-hidden="true"]');
+  if (hid) {
+    const path = new Set();
+    for (let n = host; n && n !== hid.parentElement; n = n.parentElement) path.add(n);
+    const hideOff = (p) => { for (const c of p.children) { if (c === host || !path.has(c)) { if (c !== host) c.setAttribute('aria-hidden', 'true'); } else hideOff(c); } };
+    hid.removeAttribute('aria-hidden');
+    hideOff(hid);
+    if (hid !== host) [...host.children].forEach((c) => c.setAttribute('aria-hidden', 'true'));
+  }
+  host.appendChild(btn);
   el.addEventListener('pointerenter', () => { if (!paused) { i = 0; set(0); run(); } });
   new IntersectionObserver(([e]) => { vis = e.isIntersecting; run(); }, { threshold: 0.4 }).observe(el);
   set(0);
