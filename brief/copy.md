@@ -1,8 +1,9 @@
 # Website copy: Flutter Folder Architecture skills
 
-Diagnosis: **A, blank brief.** Every claim below comes from the repo's README
-and `SKILL.md`. There are no stats, users or testimonials in the source, so
-the page has none. Gaps are marked `[NEED: …]`.
+This file holds the copy as it stands on the page (`index.html`), section by
+section. Every claim comes from the repo's README and the skills' `SKILL.md`
+files. There are no stats, users or testimonials in the source, so the page
+has none. Gaps are marked `[NEED: …]`.
 
 - **Audience:** Flutter developers who already let a coding agent (Claude Code,
   Cursor, Codex…) write code in their app.
@@ -20,188 +21,180 @@ the page has none. Gaps are marked `[NEED: …]`.
 
 ### Hero
 
-Eyebrow: **Agent Skills for Flutter and Dart**
+# Your coding agent puts Flutter files where they belong
 
-# Your coding agent puts Flutter files where they belong.
-
-Two open-source skills teach your agent the folder architecture you chose,
-or work out the one already in `lib/`, and keep following it in every new
-session.
+Your agent works out the folder architecture already in `lib/`, or asks which
+one you want, and keeps to it in every session. Two open-source Agent Skills:
+one for folders, one for Dart enums.
 
 ```bash
 npx skills add Gospel011/flutter-folder-architecture --skill "*"
 ```
 
 Primary CTA: **Copy install command**
-Secondary CTA: **Read the skills on GitHub**
+Secondary CTA: **View on GitHub**
 
-Under the buttons: Works with Claude Code, Codex, Cursor, OpenCode, Gemini CLI,
-GitHub Copilot, Windsurf, Cline and other agents that support Agent Skills.
-MIT licensed.
+Demo window: the ask "Add a payments feature with a bloc and a repository.",
+then each new file lands in its folder and the check reports
+"check_feature_cycles.dart: 0 cycles".
 
 ---
 
 ### Problem
 
-## Agents write good Dart and keep it in the wrong folders.
+## Agents write good Dart and put it in the wrong folders
 
 Ask for a payments feature and you get a `services/` folder next to your
-`features/`, a repository that only forwards calls, and an import from
-`core/` into a feature. Next session, the agent decides on a different layout.
-The code compiles. The project gets harder to find your way around.
+`features/`, a repository that only forwards calls, and a `core/` file that
+imports a feature.
+
+The next session picks a different layout. The code still compiles, and the
+project gets harder to find your way around.
+
+Demo: "without the skill" switches between two sessions' layouts; "with the
+skill" is the same in every session.
 
 ---
 
-### Feature 1
+### Features, part 1
 
-Eyebrow: **Existing projects**
+## How the skill learns your project. It reads before it writes.
 
-## It follows the architecture you already have.
+**Existing projects**
+### It follows the architecture you already have
+The agent inspects `lib/`, names the layout that's there and keeps to it. It
+doesn't reorganize your code to match its examples.
 
-The agent inspects `lib/`, names the architecture that is actually there
-(layer-first, feature-first, hybrid or your own) and keeps to it. It doesn't
-reorganize your code to match its examples.
+**New projects**
+### One message of questions, then it builds
+It asks for architecture, state management and navigation at once. Leave it
+to the agent and you get a hybrid layout, Riverpod and `go_router`.
 
-### Feature 2
-
-Eyebrow: **New projects**
-
-## One message of questions, then it builds.
-
-It asks which architecture, state management and navigation you want, all
-at once. If you leave it to the agent, you get a hybrid layout, Riverpod and
-`go_router`. Trivial projects skip the questions.
-
-### Feature 3
-
-Eyebrow: **Project memory**
-
-## Decide once. The next session already knows.
-
-The agent writes a short "Folder architecture" section into your
-`AGENTS.md` or `CLAUDE.md`, so a new session reads the decision instead of
-asking again.
-
-### Feature 4
-
-Eyebrow: **Your pattern, your names**
-
-## MVVM, MVC or Clean Architecture fit inside your folders.
-
-The pattern keeps its own folder names (`view_models/`, `controllers/`,
-`domain/`) and its own rules, inside whichever layout you chose.
-
-### Feature 5
-
-Eyebrow: **Feature cycle checker**
-
-## Features stop importing each other in circles.
-
-`core/` and `shared/` never depend on a feature, and the router and app shell
-live outside features. When two features need each other, the agent works
-out which one owns the workflow and breaks the cycle there. A bundled script,
-`check_feature_cycles.dart`, finds cycles before the agent says it's done. It
-needs only the Dart SDK.
-
-### Feature 6
-
-Eyebrow: **Backend not ready**
-
-## Build the screens before the API exists.
-
-The agent builds against a fake remote data source that has the same
-contract as the real API. When the backend ships, you swap it in one place.
+**Project memory**
+### The next session already knows the decision
+The agent writes a short "Folder architecture" section into your `AGENTS.md`
+or `CLAUDE.md`. A new session reads it and starts work.
 
 ---
 
-### What a feature looks like
+### Features, part 2
 
-## Every file has a known place.
+## Rules for patterns, imports and unfinished APIs. It keeps them in every feature.
 
-```text
-lib/features/payments/
-├── presentation/
-│   ├── screens/
-│   ├── widgets/
-│   ├── dialogs/
-│   └── sheets/
-├── application/
-│   └── payments_controller.dart
-└── data/
-    ├── models/
-    ├── repositories/
-    └── data_sources/
-        ├── local/
-        └── remote/
-            ├── payments_remote_data_source.dart
-            ├── api_payments_remote_data_source.dart
-            └── fake_payments_remote_data_source.dart
-```
+**Your pattern, your names**
+### MVVM, MVC or Clean Architecture inside your folders
+The pattern keeps its own folder names and its own rules, inside the layout
+you chose.
 
-State holders (BLoCs, Cubits, providers, controllers) go in `application/`.
-Enums, extensions and mixins live with the feature that owns them. Tests
-mirror the same paths under `test/`. Files split by responsibility, with
-about 500 lines as a soft limit. Folders like `dialogs/` and `sheets/` appear
-once there are enough of them to need one.
+**Feature cycle checker**
+### Features stop importing each other in circles
+A bundled script, `check_feature_cycles.dart`, finds cycles before the agent
+says it's done. The feature that owns the workflow breaks it.
 
-> Design note: show this as a real, selectable file tree, not an image.
-> It's the page's best proof.
+**Backend not ready**
+### Build the screens before the API exists
+The agent builds against a fake remote data source that follows the API's
+contract. When the backend ships, you swap in the real one in one place.
+
+---
+
+### Structure
+
+## The payments feature, folder by folder
+
+State holders go in `application/`. Tests mirror the same paths under
+`test/`. Pick a folder to see what goes in it.
+
+Folder notes (one shows at a time; `application/` is selected first):
+
+- **`payments/`: One feature, one folder.** Everything payments needs, split
+  by layer. Other features may import from it as long as no cycle forms;
+  `core/` and `shared/` never do.
+- **`presentation/`: What users see.** Screens, widgets, dialogs and sheets.
+  Dialogs and sheets get folders of their own once there are enough of them.
+- **`application/`: The state holders folder.** BLoCs, Cubits, providers and
+  controllers. Whatever state management you chose, its classes live here,
+  between the screens and the data.
+- **`data/`: Models, repositories, data sources.** A repository appears when
+  it does real work, like caching or merging sources, not when it would only
+  pass calls along.
+- **`data_sources/remote/`: The API, real and fake.** One contract, two
+  implementations. Build the screens against the fake one; swap in the API in
+  one place when the backend ships.
 
 ---
 
 ### Restraint
 
-## It leaves out what your project doesn't need.
+## Only the folders your project needs
 
 A folder appears when there's a file to put in it. A repository, service or
-use case appears when it does real work, rather than passing calls along.
+use case appears when it does real work, not when it would only pass calls
+along.
+
 DDD layers and extra DI packages wait until the project needs them.
+
+Demo note: One dialog lives in `widgets/`. Once there are enough of them,
+they get a folder.
+
+Demo rows: `payments_repository.dart`, "caches and merges two sources:
+kept"; `orders_repository.dart`, "only forwards calls: not created".
 
 ---
 
 ### Second skill: dart-enums
 
-Eyebrow: **dart-enums**
+Label: **dart-enums, the second skill**
 
-## Enums that survive a database and an API.
+## Enums that survive a database and an API
 
-A separate skill for any Dart code, Flutter or not. It keeps the label users
-see, the value you store and the value the API sends as three separate
-names, `displayName`, `localName` and `remoteName`. It never stores `.index`
-or relies on `.name`. Unknown and legacy values get handled on purpose
-instead of quietly becoming the first value in the list.
+For any Dart code, Flutter or not. The label users see, the value you store
+and the value the API sends get three names: `displayName`, `localName` and
+`remoteName`.
 
-Link: **Install only dart-enums**
-(`npx skills add Gospel011/flutter-folder-architecture --skill dart-enums`)
+It never stores `.index` or relies on `.name`. Unknown and legacy values are
+handled on purpose and never fall back to the first value in the list.
 
----
-
-### How you use it
-
-## There's nothing to run.
-
-The agent loads a skill when the task needs it. Ask the way you already do:
-
-- "Set up the folder structure for a new Flutter app."
-- "Add a payments feature with a bloc and a repository."
-- "Where should this `LocationService` go?"
-- "Add a `status` enum to the order model and store it in the database."
+```bash
+npx skills add Gospel011/flutter-folder-architecture --skill dart-enums
+```
 
 ---
 
-### Final CTA
+### Usage
 
-## Give your agent the map before it adds the next feature.
+## Ask your agent in plain words
+
+There's no command to learn. The skills load when a request is about folders,
+features or enums.
+
+| Request | What the demo shows the agent did |
+|---|---|
+| "Set up the folder structure for a new Flutter app." | Asked architecture, state and navigation in one message. Created `lib/app`, `lib/core`, `lib/shared` and `lib/features`. Wrote the folder architecture to `AGENTS.md`. |
+| "Add a payments feature with a bloc and a repository." | Read `AGENTS.md`: hybrid, flutter_bloc. Created `lib/features/payments/` with `application/payments_bloc.dart`. Mirrored the test under `test/features/payments/`. `check_feature_cycles.dart`: 0 cycles. |
+| "Where should this LocationService go?" | It wraps the device location API: `lib/core/location/`. Features call it; `core/` never imports a feature. |
+| "Add a status enum to the order model and store it in the database." | `OrderStatus` with `localName` and `remoteName`. Stored `localName` in the database, not `.index`. Unknown values from the API map to `OrderStatus.unknown`. |
+
+---
+
+### Close
+
+## Give your agent the map before the next feature
+
+Free and MIT licensed. Install for every project with `-g`, or pick agents
+with `-a claude-code -a cursor`.
 
 ```bash
 npx skills add Gospel011/flutter-folder-architecture --skill "*"
 ```
 
 Primary CTA: **Copy install command**
-Secondary: Install for every project with `-g`, or pick agents with
-`-a claude-code -a cursor`.
 
-Free and MIT licensed. Source on GitHub.
+Footer line: Agent Skills for Flutter and Dart. Works with Claude Code, Codex,
+Cursor, OpenCode, Gemini CLI, GitHub Copilot, Windsurf, Cline and other agents
+that support Agent Skills.
+
+Legal line: © 2026 Gospel011 · MIT licensed
 
 ---
 
@@ -225,13 +218,18 @@ Free and MIT licensed. Source on GitHub.
 
 ## Annotations
 
-- **Eyebrows only on the hero and features**, with the feature's name as the
-  eyebrow and the benefit as the heading, per the copywriting rules.
+- **Labels only on the feature cards and the dart-enums section.** On a card
+  the label is the feature's name and the heading is the benefit. The hero
+  has no eyebrow: the lead names the category instead.
 - **Folder names in code font** do the convincing. A Flutter developer
-  recognises `core/` importing a feature as a real problem faster than any
-  adjective.
+  recognises a `core/` file importing a feature as a real problem faster
+  than any adjective.
 - **The punch is spent once**, in the headline. The other sections are plain
   statements a reader can check against the repo.
+- **Checked against the skill, not assumed.** Features may import each other
+  (only cycles are forbidden); the skill sets no number of dialogs before a
+  `dialogs/` folder; a `LocationService` that wraps a device API belongs in
+  `core/`. The page says exactly that.
 - **No social proof section.** None exists yet.
   `[NEED: GitHub stars, install count from skills.sh, or a quote from a user]`
   would unlock one. Add it under the hero when you have it.
