@@ -100,12 +100,12 @@ h1, h2, h3 { text-wrap: balance; }
 .is-copied .copy-ic__check path { stroke-dashoffset: 0; }
 /* the copy buttons' label rolls on copy; the label box eases to its new width */
 .btn[data-copy] { overflow: hidden; }
-.swap { display: inline-grid; justify-items: start; white-space: nowrap; transition: width 280ms cubic-bezier(.2, .8, .2, 1); }
-.swap { position: relative; }
-.swap__t { grid-area: 1 / 1; }
-.swap__t.is-out { position: absolute; left: 0; top: 0; }
+.copy-label { display: inline-grid; justify-items: start; white-space: nowrap; transition: width 280ms cubic-bezier(.2, .8, .2, 1); }
+.copy-label { position: relative; }
+.copy-label__t { grid-area: 1 / 1; }
+.copy-label__t.is-out { position: absolute; left: 0; top: 0; }
 @media (prefers-reduced-motion: reduce) {
-  .copy-ic svg, .copy-ic__check path, .swap { transition: none; }
+  .copy-ic svg, .copy-ic__check path, .copy-label { transition: none; }
 }
 .hero .btn-row { margin-top: var(--s-4); }
 .hero__proof { margin-top: var(--s-5); font-size: var(--t-small); color: var(--muted); max-width: 44ch; }
@@ -168,7 +168,7 @@ h1, h2, h3 { text-wrap: balance; }
 /* problem: the same request, two sessions without the skill, one layout with it */
 .wrong { padding: var(--s-7); display: grid; gap: var(--s-6); align-content: start; }
 .wrong .ide__body { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-.wrong .ide__tree { border-right: 0; padding: 16px 12px; font-size: 14px; line-height: 2; overflow: hidden; }
+.wrong .ide__tree { border-right: 0; padding: 16px 12px; font-size: 13.5px; line-height: 2; overflow: hidden; }
 .wrong .ide__tree div { display: flex; justify-content: space-between; gap: 12px; }
 .wrong .ide__tree .tree-set { display: block; padding: 0; }
 .lit { background: radial-gradient(70% 60% at 18% 12%, color-mix(in oklab, var(--surface) 70%, var(--win)), transparent 70%), var(--surface); border-radius: var(--r-lg); }
@@ -177,6 +177,15 @@ h1, h2, h3 { text-wrap: balance; }
 .sessions:not([data-at~="1"]) .tabs-mini span:first-child, .sessions[data-at~="1"] .tabs-mini span:last-child { background: var(--win-ask); color: var(--win-ink); }
 .swap { display: grid; }
 .swap > .tree-set { grid-area: 1 / 1; transition: opacity .45s; }
+/* one colour per kind of file, the same in both sessions and with the skill, so you can follow where each one went */
+.wrong { --role-screen: #0b5cad; --role-state: #925400; --role-data: #17706a; --role-test: #5f5b54; }
+:root[data-tone="dark"] .wrong { --role-screen: #8fbdf0; --role-state: #e3a857; --role-data: #6cc8bf; --role-test: #b8b4ab; }
+.wrong [data-role="screen"] { --role: var(--role-screen); } .wrong [data-role="state"] { --role: var(--role-state); }
+.wrong [data-role="data"] { --role: var(--role-data); } .wrong [data-role="test"] { --role: var(--role-test); }
+.wrong .d[data-role] > span:first-child { color: var(--role); }
+.wrong .d[data-role] > span:first-child::before, .roles span::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 2px; background: var(--role); vertical-align: 1px; }
+.roles { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0; font: 400 13px/1.4 var(--font-text); color: var(--muted); }
+.roles span::before { margin-right: 8px; }
 .sessions:not([data-at~="1"]) .swap > .tree-set + .tree-set, .sessions[data-at~="1"] .swap > .tree-set:first-child { opacity: 0; }
 
 /* features as ruled rows: the name in mono, the benefit, the detail, and a small panel that plays it */
@@ -375,7 +384,7 @@ h1, h2, h3 { text-wrap: balance; }
         <svg data-icon="dark" viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 12.5A6.5 6.5 0 0 1 7.5 4.5a6.5 6.5 0 1 0 8 8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
         <svg data-icon="light" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.5v2.5M10 16v2.5M1.5 10H4M16 10h2.5M4 4l1.8 1.8M14.2 14.2 16 16M4 16l1.8-1.8M14.2 5.8 16 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
       </button>
-      <button class="btn btn--primary" type="button" data-copy><span class="swap" aria-live="polite"><span class="swap__t">Copy install command</span></span></button>
+      <button class="btn btn--primary" type="button" data-copy><span class="copy-label" aria-live="polite"><span class="copy-label__t">Copy install command</span></span></button>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -392,7 +401,7 @@ h1, h2, h3 { text-wrap: balance; }
         <p class="hero__lead">Your agent works out the folder architecture already in <code>lib/</code>, or asks which one you want, and keeps to it in every session. Two open-source Agent Skills: one for folders, one for Dart enums.</p>
         <button class="cmd" type="button" data-copy-cmd title="npx skills add Gospel011/flutter-folder-architecture --skill &quot;*&quot;" aria-label="Copy command: npx skills add Gospel011/flutter-folder-architecture --skill &quot;*&quot;"><span class="cmd__text">npx skills add Gospel011/flutter-folder-architecture --skill "*"</span><span class="copy-ic" aria-hidden="true"><svg class="copy-ic__copy" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="2"/><path d="M10.5 3.2A1.8 1.8 0 0 0 8.8 2H4a2 2 0 0 0-2 2v4.8a1.8 1.8 0 0 0 1.2 1.7"/></svg><svg class="copy-ic__check" viewBox="0 0 16 16"><path d="M3 8.4 6.4 11.6 13 4.6" pathLength="1"/></svg></span></button>
         <div class="btn-row">
-          <button class="btn btn--primary" type="button" data-copy><span class="swap" aria-live="polite"><span class="swap__t">Copy install command</span></span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button>
+          <button class="btn btn--primary" type="button" data-copy><span class="copy-label" aria-live="polite"><span class="copy-label__t">Copy install command</span></span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button>
           <a class="btn btn--secondary" href="https://github.com/Gospel011/flutter-folder-architecture">View on GitHub</a>
         </div>
         <p class="hero__proof">Works with Claude Code, Codex, Cursor, OpenCode, Gemini CLI, GitHub Copilot, Windsurf, Cline and other agents that support Agent Skills. MIT licensed.</p>
@@ -456,20 +465,20 @@ h1, h2, h3 { text-wrap: balance; }
             <div class="ide__body">
               <div class="ide__tree swap">
                 <div class="tree-set">
-                  <div class="d"><span>lib/core/network/api_client.dart</span><span class="chip chip--bad">imports cart</span></div>
-                  <div class="d"><span>lib/services/payment_service.dart</span><span class="chip chip--bad">outside features/</span></div>
-                  <div class="d"><span>lib/repositories/payment_repository.dart</span><span class="chip chip--bad">only forwards</span></div>
-                  <div class="d"><span>lib/usecases/pay_usecase.dart</span><span class="chip chip--bad">one line</span></div>
-                  <div class="d"><span>lib/screens/checkout.dart</span><span class="chip chip--bad">no feature</span></div>
-                  <div class="d"><span>test/payment_test.dart</span><span class="chip chip--bad">flat tests</span></div>
+                  <div class="d" data-role="screen"><span>lib/screens/checkout.dart</span><span class="chip chip--bad">no feature</span></div>
+                  <div class="d" data-role="state"><span>lib/services/payment_service.dart</span><span class="chip chip--bad">outside features/</span></div>
+                  <div class="d" data-role="state"><span>lib/usecases/pay_usecase.dart</span><span class="chip chip--bad">one line</span></div>
+                  <div class="d" data-role="data"><span>lib/repositories/payment_repository.dart</span><span class="chip chip--bad">only forwards</span></div>
+                  <div class="d" data-role="data"><span>lib/core/network/api_client.dart</span><span class="chip chip--bad">imports cart</span></div>
+                  <div class="d" data-role="test"><span>test/payment_test.dart</span><span class="chip chip--bad">flat tests</span></div>
                 </div>
                 <div class="tree-set">
-                  <div class="d"><span>lib/payment/payment_manager.dart</span><span class="chip chip--bad">new layout</span></div>
-                  <div class="d"><span>lib/helpers/payment_helper.dart</span><span class="chip chip--bad">grab bag</span></div>
-                  <div class="d"><span>lib/payment/payment_cubit.dart</span><span class="chip chip--bad">no tests</span></div>
-                  <div class="d"><span>lib/payment/views/checkout_view.dart</span><span class="chip chip--bad">new names</span></div>
-                  <div class="d"><span>lib/usecases/pay_usecase.dart</span><span class="chip chip--bad">one line</span></div>
-                  <div class="d"><span>lib/models/payment_status.dart</span><span class="chip chip--bad">stores .index</span></div>
+                  <div class="d" data-role="screen"><span>lib/payment/views/checkout_view.dart</span><span class="chip chip--bad">new names</span></div>
+                  <div class="d" data-role="state"><span>lib/payment/payment_cubit.dart</span><span class="chip chip--bad">new folder</span></div>
+                  <div class="d" data-role="state"><span>lib/payment/payment_manager.dart</span><span class="chip chip--bad">new layout</span></div>
+                  <div class="d" data-role="data"><span>lib/helpers/payment_helper.dart</span><span class="chip chip--bad">grab bag</span></div>
+                  <div class="d" data-role="data"><span>lib/models/payment_status.dart</span><span class="chip chip--bad">stores .index</span></div>
+                  <div class="d" data-role="test"><span>test/ (nothing added)</span><span class="chip chip--bad">no tests</span></div>
                 </div>
               </div>
             </div>
@@ -479,13 +488,14 @@ h1, h2, h3 { text-wrap: balance; }
             <div class="ide__body">
               <div class="ide__tree">
                 <div class="d"><span>lib/features/payments/</span></div>
-                <div class="d"><span>├─ presentation/screens/checkout_screen.dart</span></div>
-                <div class="d"><span>├─ application/payments_bloc.dart</span><span class="chip">state</span></div>
-                <div class="d"><span>└─ data/repositories/payments_repository.dart</span><span class="chip">caches cards</span></div>
-                <div class="d"><span>test/features/payments/…/payments_bloc_test.dart</span><span class="chip">mirrors lib/</span></div>
+                <div class="d" data-role="screen"><span>├─ presentation/screens/checkout_screen.dart</span></div>
+                <div class="d" data-role="state"><span>├─ application/payments_bloc.dart</span><span class="chip">state</span></div>
+                <div class="d" data-role="data"><span>└─ data/repositories/payments_repository.dart</span><span class="chip">caches cards</span></div>
+                <div class="d" data-role="test"><span>test/features/payments/…/payments_bloc_test.dart</span><span class="chip">mirrors lib/</span></div>
               </div>
             </div>
           </div>
+          <p class="roles" aria-hidden="true"><span data-role="screen">screen</span><span data-role="state">state and logic</span><span data-role="data">data</span><span data-role="test">tests</span></p>
         </div>
       </div>
     </div>
@@ -717,7 +727,7 @@ h1, h2, h3 { text-wrap: balance; }
     <div class="closing__cta close--word">
       <div class="section-head--split">
         <div><h2 id="close-h">Give your agent the map before the next feature</h2><p class="t-lead">Free and MIT licensed. Install for every project with <code>-g</code>, or pick agents with <code>-a claude-code -a cursor</code>.</p></div>
-        <button class="btn btn--primary" type="button" data-copy><span class="swap" aria-live="polite"><span class="swap__t">Copy install command</span></span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button>
+        <button class="btn btn--primary" type="button" data-copy><span class="copy-label" aria-live="polite"><span class="copy-label__t">Copy install command</span></span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button>
       </div>
       <p class="close__word" aria-hidden="true">lib/</p>
     </div>
@@ -745,11 +755,11 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const copyCmd = async () => { try { await navigator.clipboard.writeText(CMD); return true; } catch { return false; } };
 const ROLL = 'cubic-bezier(.2, .8, .2, 1)';
 function roll(box, text) {
-  const cur = box.querySelector('.swap__t:not(.is-out)');
+  const cur = box.querySelector('.copy-label__t:not(.is-out)');
   if (!cur || cur.textContent === text) return;
   const from = box.getBoundingClientRect().width;
   const next = document.createElement('span');
-  next.className = 'swap__t'; next.textContent = text;
+  next.className = 'copy-label__t'; next.textContent = text;
   cur.classList.add('is-out'); cur.setAttribute('aria-hidden', 'true');
   box.append(next);
   if (reduce) { cur.remove(); return; }
@@ -767,7 +777,7 @@ function roll(box, text) {
                { duration: 260, easing: ROLL });
 }
 document.querySelectorAll('[data-copy]').forEach((b) => {
-  const box = b.querySelector('.swap'), was = box.textContent;
+  const box = b.querySelector('.copy-label'), was = box.textContent;
   b.addEventListener('click', async () => {
     if (!(await copyCmd())) return;
     roll(box, 'Copied');
