@@ -335,7 +335,7 @@ h1, h2, h3 { font-weight: var(--display-weight); }
   <section class="hero hero--fly" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text">
       <h1 id="hero-h">Your coding agent puts Flutter files <span class="accent">where they belong</span></h1>
-      <p class="hero__lead">Two open-source Agent Skills teach your agent the folder architecture you chose, or work out the one already in <code>lib/</code>, and keep to it in every session.</p>
+      <p class="hero__lead">Your agent works out the folder architecture already in <code>lib/</code>, or asks which one you want, and keeps to it in every session. Two open-source Agent Skills: one for folders, one for Dart enums.</p>
       <div class="hero-cta">
         <span class="cmd">npx skills add Gospel011/flutter-folder-architecture --skill "*"</span>
         <button class="btn btn--primary" type="button" data-copy>Copy install command</button>
@@ -387,9 +387,9 @@ h1, h2, h3 { font-weight: var(--display-weight); }
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-5 stack-5">
-          <h2 id="problem-h">Agents write good Dart and keep it in the wrong folders</h2>
-          <p class="t-lead">Ask for a payments feature and you get a <code>services/</code> folder next to your <code>features/</code>, a repository that only forwards calls, and an import from <code>core/</code> into a feature.</p>
-          <p class="muted">Next session, the agent decides on a different layout. The code compiles. The project gets harder to find your way around.</p>
+          <h2 id="problem-h">Agents write good Dart and put it in the wrong folders</h2>
+          <p class="t-lead">Ask for a payments feature and you get a <code>services/</code> folder next to your <code>features/</code>, a repository that only forwards calls, and a <code>core/</code> file that imports a feature.</p>
+          <p class="muted">The next session picks a different layout. The code still compiles, and the project gets harder to find your way around.</p>
         </div>
         <div class="span-7 start-6 problem-visual">
           <div data-ui class="win sessions" data-steps="2" data-ms="2800" role="img" aria-label="The same request in two sessions without the skill: session 1 adds a services folder, a forwarding repository and a core import of the cart feature; session 2 puts payments in a new top-level folder with helpers and a one-line use case">
@@ -527,7 +527,7 @@ h1, h2, h3 { font-weight: var(--display-weight); }
         <article class="fcard">
           <span class="label">Backend not ready</span>
           <h3>Build the screens before the API exists</h3>
-          <p>The agent builds against a fake remote data source with the API's contract. When the backend ships, you swap it in one place.</p>
+          <p>The agent builds against a fake remote data source that follows the API's contract. When the backend ships, you swap in the real one in one place.</p>
           <div class="fpanel" data-ui data-steps="2" data-ms="2200" role="img" aria-label="One line changes from the fake payments data source to the API one; the screen and the repository stay unchanged">
             <div aria-hidden="true">
               <div class="code-c">payments_providers.dart</div>
@@ -590,7 +590,7 @@ h1, h2, h3 { font-weight: var(--display-weight); }
           <p class="muted">DDD layers and extra DI packages wait until the project needs them.</p>
         </div>
         <div class="span-7 start-6">
-          <div class="win" data-ui data-steps="4" data-ms="1500" role="img" aria-label="Dialog files collect in widgets; when the third one arrives, a dialogs folder appears and the three move into it">
+          <div class="win" data-ui data-steps="4" data-ms="1500" role="img" aria-label="Dialog files collect in widgets; once there are several, a dialogs folder appears and they move into it. A repository that caches and merges sources is kept; one that only forwards calls is never created">
             <div class="win__bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>features/payments/presentation</span></div>
             <div class="win__pane" aria-hidden="true">
               <div class="rs">
@@ -613,7 +613,7 @@ h1, h2, h3 { font-weight: var(--display-weight); }
                   <div>&nbsp;&nbsp;&nbsp;└─ refund_dialog.dart</div>
                 </div>
               </div>
-              <p class="rs-note">One dialog lives in <code>widgets/</code>. Three get a folder.</p>
+              <p class="rs-note">One dialog lives in <code>widgets/</code>. Once there are enough of them, they get a folder.</p>
               <div class="rs-rules">
                 <div class="rs-rule"><span>payments_repository.dart</span><span class="in chip" data-in="1">caches and merges two sources: kept</span></div>
                 <div class="rs-rule"><span>orders_repository.dart</span><span class="in chip chip--bad" data-in="2">only forwards calls: not created</span></div>
@@ -809,7 +809,7 @@ document.querySelectorAll('[data-steps]').forEach((el) => {
 
 /* structure: a folder's note */
 const notes = {
-  feature: ['lib/features/payments/', 'One feature, one folder', 'Everything payments needs, split by layer. Other features never reach inside it; core/ and shared/ never import it.', ['presentation/', 'application/', 'data/']],
+  feature: ['lib/features/payments/', 'One feature, one folder', 'Everything payments needs, split by layer. Other features may import from it as long as no cycle forms; core/ and shared/ never do.', ['presentation/', 'application/', 'data/']],
   presentation: ['lib/features/payments/presentation/', 'What users see', 'Screens, widgets, dialogs and sheets. Dialogs and sheets get folders of their own once there are enough of them.', ['screens/checkout_screen.dart', 'widgets/card_tile.dart']],
   application: ['lib/features/payments/application/', 'The state holders folder', 'BLoCs, Cubits, providers and controllers. Whatever state management you chose, its classes live here, between the screens and the data.', ['payments_controller.dart', 'payments_state.dart']],
   data: ['lib/features/payments/data/', 'Models, repositories, data sources', 'A repository appears when it does real work, like caching or merging sources, not when it would only pass calls along.', ['models/payment.dart', 'repositories/payments_repository.dart']],
@@ -834,7 +834,7 @@ tree.addEventListener('click', (e) => {
   const runs = [
     ['flutter-folder-architecture', ['Asked architecture, state and navigation in one message', 'Created lib/app, lib/core, lib/shared and lib/features', 'Wrote the folder architecture to AGENTS.md']],
     ['flutter-folder-architecture', ['Read AGENTS.md: hybrid, flutter_bloc', 'Created lib/features/payments/ with application/payments_bloc.dart', 'Mirrored the test under test/features/payments/', 'check_feature_cycles.dart: 0 cycles']],
-    ['flutter-folder-architecture', ['Only the stores feature uses it: lib/features/stores/data/', 'Not core/: no other feature needs it yet']],
+    ['flutter-folder-architecture', ['It wraps the device location API: lib/core/location/', 'Features call it; core/ never imports a feature']],
     ['dart-enums', ['OrderStatus with localName and remoteName', 'Stored localName in the database, not .index', 'Unknown values from the API map to OrderStatus.unknown']],
   ];
   let cur = 0, timers = [], auto = null, vis = false;
