@@ -34,7 +34,7 @@
   --p-inv-bg: #1d1c1a; --p-inv-surface: #292826; --p-inv-ink: #f3f0e8; --p-inv-muted: #b8b4ab;
   --p-inv-accent: #f3f0e8; --p-inv-accent-ink: #1d1c1a; --p-inv-action: #f3f0e8; --p-inv-action-ink: #1d1c1a;
   --win: #fbfaf7; --win-side: #f5f3ee; --win-ink: #1d1c1a; --win-muted: #4a4844; --win-line: rgb(0 0 0 / .08); --win-ask: #ece9e1;
-  --good: #23653a; --good-bg: #e4f0e6; --bad: #9d2f1f; --bad-bg: #f8e5e1; --new: #0b4f94; --new-bg: rgb(11 92 173 / .1);
+  --star: #b97c00; --good: #23653a; --good-bg: #e4f0e6; --bad: #9d2f1f; --bad-bg: #f8e5e1; --new: #0b4f94; --new-bg: rgb(11 92 173 / .1);
   --win-shadow: 0 0 0 1px rgb(0 0 0 / .08), 0 30px 60px -30px rgb(40 30 10 / .35);
   --font-display: "Instrument Sans", system-ui, sans-serif;
   --font-text: "Instrument Sans", system-ui, sans-serif;
@@ -50,7 +50,7 @@
     --p-inv-bg: #0f0e0d; --p-inv-surface: #1d1c1a; --p-inv-ink: #efece4; --p-inv-muted: #b8b4ab;
     --p-inv-accent: #efece4; --p-inv-accent-ink: #0f0e0d; --p-inv-action: #efece4; --p-inv-action-ink: #0f0e0d;
     --win: #22211e; --win-side: #1d1c1a; --win-ink: #efece4; --win-muted: #b8b4ab; --win-line: rgb(255 255 255 / .08); --win-ask: #2e2d29;
-    --good: #8fd6a4; --good-bg: rgb(143 214 164 / .13); --bad: #f3a597; --bad-bg: rgb(243 165 151 / .13); --new: #a9cdf3; --new-bg: rgb(143 189 240 / .14);
+    --star: #f2c14e; --good: #8fd6a4; --good-bg: rgb(143 214 164 / .13); --bad: #f3a597; --bad-bg: rgb(243 165 151 / .13); --new: #a9cdf3; --new-bg: rgb(143 189 240 / .14);
     --win-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 30px 60px -30px rgb(0 0 0 / .6);
   }
 }
@@ -60,7 +60,7 @@
   --p-inv-bg: #0f0e0d; --p-inv-surface: #1d1c1a; --p-inv-ink: #efece4; --p-inv-muted: #b8b4ab;
   --p-inv-accent: #efece4; --p-inv-accent-ink: #0f0e0d; --p-inv-action: #efece4; --p-inv-action-ink: #0f0e0d;
   --win: #22211e; --win-side: #1d1c1a; --win-ink: #efece4; --win-muted: #b8b4ab; --win-line: rgb(255 255 255 / .08); --win-ask: #2e2d29;
-  --good: #8fd6a4; --good-bg: rgb(143 214 164 / .13); --bad: #f3a597; --bad-bg: rgb(243 165 151 / .13); --new: #a9cdf3; --new-bg: rgb(143 189 240 / .14);
+  --star: #f2c14e; --good: #8fd6a4; --good-bg: rgb(143 214 164 / .13); --bad: #f3a597; --bad-bg: rgb(243 165 151 / .13); --new: #a9cdf3; --new-bg: rgb(143 189 240 / .14);
   --win-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 30px 60px -30px rgb(0 0 0 / .6);
 }
 </style>
@@ -106,6 +106,44 @@ h1, h2, h3 { text-wrap: balance; }
 .copy-label__t.is-out { position: absolute; left: 0; top: 0; }
 @media (prefers-reduced-motion: reduce) {
   .copy-ic svg, .copy-ic__check path, .copy-label { transition: none; }
+}
+/* star callouts: the hero link, the popover after a copy, the footer button. The star turns a point
+   and fills on hover; a burst of five sparks plays on hover and when the popover opens. */
+.star-ic { position: relative; display: inline-grid; place-items: center; flex: none; width: 16px; height: 16px; }
+.star-ic svg { width: 16px; height: 16px; fill: transparent; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round;
+  transition: transform 460ms cubic-bezier(.34, 1.56, .64, 1), fill 200ms ease, color 200ms ease; }
+.star-ic i { position: absolute; left: 50%; top: 50%; width: 3px; height: 3px; margin: -1.5px; border-radius: 50%; background: var(--star); opacity: 0; pointer-events: none; }
+.star-ic i:nth-of-type(1) { --dx: 0px; --dy: -14px; } .star-ic i:nth-of-type(2) { --dx: 13px; --dy: -4px; }
+.star-ic i:nth-of-type(3) { --dx: 8px; --dy: 12px; } .star-ic i:nth-of-type(4) { --dx: -8px; --dy: 12px; } .star-ic i:nth-of-type(5) { --dx: -13px; --dy: -4px; }
+.star-ic.is-burst i { animation: star-spark 600ms cubic-bezier(.2, .8, .2, 1); }
+@keyframes star-spark { 0% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.4); } }
+[data-star]:is(:hover, :focus-visible) .star-ic svg, .star-ic.is-lit svg { transform: rotate(72deg) scale(1.12); fill: var(--star); color: var(--star); }
+.btn--secondary[data-star] { gap: 8px; }
+.ground-inverse { --star: #f2c14e; }
+.star-cta { margin-top: var(--s-5); display: grid; gap: var(--s-2); justify-items: start; }
+.star-cta__btn { gap: 8px; padding-inline: 0 !important; }
+.star-cta__n { margin-left: 2px; padding-left: 10px; border-left: 1px solid color-mix(in oklab, var(--ink) 25%, transparent); font: 500 13px/1 var(--font-mono); color: var(--muted); }
+.star-cta__note { margin: 0; font-size: var(--t-small); color: var(--muted); }
+.star-pop { position: absolute; z-index: 60; width: min(340px, calc(100vw - 48px)); padding: 16px; border-radius: var(--r-lg, 8px);
+  background: var(--win); color: var(--ink); border: 1px solid color-mix(in oklab, var(--ink) 14%, transparent);
+  box-shadow: 0 1px 2px rgb(0 0 0 / .06), 0 12px 32px -8px rgb(0 0 0 / .22); transform-origin: var(--ax, 24px) var(--ay, 0); }
+.star-pop::before { content: ""; position: absolute; left: calc(var(--ax, 24px) - 6px); width: 12px; height: 12px; background: inherit; border: inherit; border-width: 1px 0 0 1px;
+  top: -7px; transform: rotate(45deg); }
+.star-pop.is-above::before { top: auto; bottom: -7px; border-width: 0 1px 1px 0; }
+.star-pop[hidden] { display: none; }
+.star-pop__t { display: flex; gap: 10px; margin: 0; font-size: 14px; line-height: 1.45; }
+.star-pop__t .star-ic { margin-top: 2px; color: var(--star); }
+.star-pop__row { display: flex; align-items: center; gap: var(--s-3); margin-top: 12px; padding-left: 26px; }
+.star-pop__x { min-height: 36px; padding: 0 8px; border: 0; background: none; color: var(--muted); font: 500 var(--t-small)/1 var(--font-text); cursor: pointer; }
+.star-pop__x:hover { color: var(--ink); }
+.star-pop.is-in { animation: pop-in 320ms cubic-bezier(.34, 1.3, .64, 1); }
+.star-pop.is-out { animation: pop-out 160ms ease-in forwards; }
+@keyframes pop-in { from { opacity: 0; transform: translateY(-6px) scale(.94); filter: blur(2px); } }
+@keyframes pop-out { to { opacity: 0; transform: translateY(-4px) scale(.97); } }
+@media (prefers-reduced-motion: reduce) {
+  .star-ic svg { transition: fill 200ms ease, color 200ms ease; }
+  [data-star]:is(:hover, :focus-visible) .star-ic svg, .star-ic.is-lit svg { transform: none; }
+  .star-ic.is-burst i, .star-pop.is-in, .star-pop.is-out { animation: none; }
 }
 .hero .btn-row { margin-top: var(--s-4); }
 .hero__proof { margin-top: var(--s-5); font-size: var(--t-small); color: var(--muted); max-width: 44ch; }
@@ -402,7 +440,7 @@ h1, h2, h3 { text-wrap: balance; }
         <button class="cmd" type="button" data-copy-cmd title="npx skills add Gospel011/flutter-folder-architecture --skill &quot;*&quot;" aria-label="Copy command: npx skills add Gospel011/flutter-folder-architecture --skill &quot;*&quot;"><span class="cmd__text">npx skills add Gospel011/flutter-folder-architecture --skill "*"</span><span class="copy-ic" aria-hidden="true"><svg class="copy-ic__copy" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="2"/><path d="M10.5 3.2A1.8 1.8 0 0 0 8.8 2H4a2 2 0 0 0-2 2v4.8a1.8 1.8 0 0 0 1.2 1.7"/></svg><svg class="copy-ic__check" viewBox="0 0 16 16"><path d="M3 8.4 6.4 11.6 13 4.6" pathLength="1"/></svg></span></button>
         <div class="btn-row">
           <button class="btn btn--primary" type="button" data-copy><span class="copy-label" aria-live="polite"><span class="copy-label__t">Copy install command</span></span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button>
-          <a class="btn btn--secondary" href="https://github.com/Gospel011/flutter-folder-architecture">View on GitHub</a>
+          <a class="btn btn--secondary" href="https://github.com/Gospel011/flutter-folder-architecture" data-star><span class="star-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.83 5.73 6.32.92-4.57 4.46 1.08 6.3L12 17.24l-5.66 2.97 1.08-6.3L2.85 9.45l6.32-.92z"/></svg><i></i><i></i><i></i><i></i><i></i></span>Star on GitHub</a>
         </div>
         <p class="hero__proof">Works with Claude Code, Codex, Cursor, OpenCode, Gemini CLI, GitHub Copilot, Windsurf, Cline and other agents that support Agent Skills. MIT licensed.</p>
       </div>
@@ -735,6 +773,7 @@ h1, h2, h3 { text-wrap: balance; }
       <div class="grid">
         <div class="span-4 stack-4">
           <p class="footer__lede">Agent Skills for Flutter and Dart projects.</p>
+          <div class="star-cta"><a class="btn btn--secondary star-cta__btn" href="https://github.com/Gospel011/flutter-folder-architecture" data-star><span class="star-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.83 5.73 6.32.92-4.57 4.46 1.08 6.3L12 17.24l-5.66 2.97 1.08-6.3L2.85 9.45l6.32-.92z"/></svg><i></i><i></i><i></i><i></i><i></i></span>Star on GitHub<span class="star-cta__n" data-star-count hidden></span></a><p class="star-cta__note">A star helps other Flutter developers find the skills.</p></div>
         </div>
         <div class="span-2 start-7 footer__col"><h3>Skills</h3><ul><li><a href="#features">Folder architecture</a></li><li><a href="#enums">dart-enums</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Page</h3><ul><li><a href="#structure">Structure</a></li><li><a href="#usage">Usage</a></li></ul></div>
@@ -744,6 +783,10 @@ h1, h2, h3 { text-wrap: balance; }
     </div>
   </div>
 </footer>
+<div class="star-pop" id="star-pop" role="status" hidden>
+  <p class="star-pop__t"><span class="star-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.83 5.73 6.32.92-4.57 4.46 1.08 6.3L12 17.24l-5.66 2.97 1.08-6.3L2.85 9.45l6.32-.92z"/></svg><i></i><i></i><i></i><i></i><i></i></span><span>Copied. If the skills save you a refactor, a star on GitHub helps other Flutter developers find them.</span></p>
+  <div class="star-pop__row"><a class="btn btn--primary btn--sm" href="https://github.com/Gospel011/flutter-folder-architecture" data-star>Star on GitHub</a><button class="star-pop__x" type="button" aria-label="Close">Not now</button></div>
+</div>
 
 <script>
 const CMD = 'npx skills add Gospel011/flutter-folder-architecture --skill "*"';
@@ -780,7 +823,7 @@ document.querySelectorAll('[data-copy]').forEach((b) => {
   const box = b.querySelector('.copy-label'), was = box.textContent;
   b.addEventListener('click', async () => {
     if (!(await copyCmd())) return;
-    roll(box, 'Copied');
+    roll(box, 'Copied'); starPop(b);
     clearTimeout(b._t); b._t = setTimeout(() => roll(box, was), 2000);
   });
 });
@@ -788,10 +831,65 @@ document.querySelectorAll('[data-copy-cmd]').forEach((b) => {
   const text = b.querySelector('.cmd__text').textContent, was = b.getAttribute('aria-label');
   b.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(text); } catch { return; }
-    b.classList.add('is-copied'); b.setAttribute('aria-label', 'Copied');
+    b.classList.add('is-copied'); b.setAttribute('aria-label', 'Copied'); starPop(b);
     clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove('is-copied'); b.setAttribute('aria-label', was); }, 2000);
   });
 });
+
+/* star callouts. The popover opens under whatever was copied, once a visit, and never after a star
+   link was used; it closes on "Not now", Escape, a click elsewhere, or after 12 s unless hovered. */
+const burst = (ic) => { if (reduce || !ic) return; ic.classList.remove('is-burst'); void ic.offsetWidth; ic.classList.add('is-burst'); };
+document.querySelectorAll('[data-star]').forEach((a) => {
+  const ic = a.querySelector('.star-ic');
+  a.addEventListener('mouseenter', () => burst(ic));
+  a.addEventListener('focus', () => burst(ic));
+  a.addEventListener('click', () => { try { localStorage.setItem('starred', '1'); } catch {} });
+});
+const pop = document.getElementById('star-pop');
+let popT;
+function closePop() {
+  if (pop.hidden || pop.classList.contains('is-out')) return;
+  clearTimeout(popT);
+  if (reduce) { pop.hidden = true; return; }
+  pop.classList.remove('is-in'); pop.classList.add('is-out');
+  pop.addEventListener('animationend', () => { pop.hidden = true; pop.classList.remove('is-out'); }, { once: true });
+}
+function starPop(from) {
+  try { if (localStorage.getItem('starred') || sessionStorage.getItem('star-pop')) return; sessionStorage.setItem('star-pop', '1'); } catch {}
+  const r = from.getBoundingClientRect(), vw = document.documentElement.clientWidth;
+  pop.hidden = false; pop.classList.remove('is-out', 'is-above');
+  const w = pop.offsetWidth, h = pop.offsetHeight;
+  const left = Math.max(24, Math.min(r.left, vw - w - 24));
+  const above = r.bottom + 12 + h > innerHeight && r.top - 12 - h > 0;
+  pop.classList.toggle('is-above', above);
+  pop.style.left = left + scrollX + 'px';
+  pop.style.top = (above ? r.top - 12 - h : r.bottom + 12) + scrollY + 'px';
+  const ax = Math.max(20, Math.min(r.left + Math.min(r.width / 2, 40) - left, w - 20));
+  pop.style.setProperty('--ax', ax + 'px'); pop.style.setProperty('--ay', above ? '100%' : '0');
+  pop.classList.add('is-in');
+  setTimeout(() => burst(pop.querySelector('.star-ic')), 180);
+  const wait = () => { popT = setTimeout(() => (pop.matches(':hover, :focus-within') ? wait() : closePop()), 12000); };
+  wait();
+}
+pop.querySelector('.star-pop__x').addEventListener('click', closePop);
+pop.querySelector('[data-star]').addEventListener('click', closePop);
+addEventListener('keydown', (e) => { if (e.key === 'Escape') closePop(); });
+addEventListener('pointerdown', (e) => { if (!pop.hidden && !pop.contains(e.target) && !e.target.closest('[data-copy], [data-copy-cmd]')) closePop(); });
+addEventListener('resize', closePop);
+
+/* the footer shows the repo's live star count when GitHub answers; nothing when it doesn't */
+fetch('https://api.github.com/repos/Gospel011/flutter-folder-architecture')
+  .then((r) => (r.ok ? r.json() : null))
+  .then((d) => {
+    const n = d && d.stargazers_count;
+    if (!n) return;
+    document.querySelectorAll('[data-star-count]').forEach((el) => {
+      el.textContent = n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, '') + 'k' : String(n);
+      el.closest('a').setAttribute('aria-label', `Star on GitHub, ${n} stars`);
+      el.hidden = false;
+    });
+  })
+  .catch(() => {});
 
 /* theme: system, dark, light; stored; system follows the OS */
 (() => {
