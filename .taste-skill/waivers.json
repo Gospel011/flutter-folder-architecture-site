@@ -8,5 +8,10 @@
   "check": "heading-scale",
   "target": "h2#restraint-h",
   "reason": "\"Only the folders you need\" is the page's one type moment, set large on purpose as in the v1 layout the owner chose to return to; every other h2 shares one size."
+ },
+ {
+  "check": "cut-text",
+  "target": "span.cmd__text",
+  "reason": "The owner asked for each install command to stay on one line and end in an ellipsis when it does not fit; the whole line is a copy button that copies the full command, and its title shows it in full."
  }
 ]

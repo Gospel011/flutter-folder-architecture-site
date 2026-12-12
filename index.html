@@ -80,11 +80,33 @@ h1, h2, h3 { text-wrap: balance; }
 .theme-btn [data-icon] { display: none; }
 .theme-btn[data-mode="system"] [data-icon="system"], .theme-btn[data-mode="dark"] [data-icon="dark"], .theme-btn[data-mode="light"] [data-icon="light"] { display: block; }
 
-/* the install command, shown in full above the hero's buttons */
-.cmd { display: block; max-width: 100%; padding: 12px 0; border: 0; border-block: 1px solid color-mix(in oklab, var(--ink) 18%, transparent);
-  border-radius: 0; background: none; font-size: 13px; line-height: 1.5; color: var(--ink); white-space: normal; overflow-wrap: anywhere; }
-.cmd::-webkit-scrollbar { display: none; }
+/* every install command is one copy button: one line, cut with an ellipsis, the copy icon at its right end */
+.cmd { display: flex; align-items: center; gap: var(--s-3); width: 100%; max-width: 100%; min-height: 44px; padding: 12px 0; margin: 0;
+  border: 0; border-block: 1px solid color-mix(in oklab, var(--ink) 18%, transparent); border-radius: 0; background: none;
+  font: 400 13px/1.5 var(--font-mono); color: var(--ink); text-align: left; cursor: pointer; contain: inline-size; }
+.cmd__text { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hero .cmd { margin-top: var(--s-6); }
+.cmd .copy-ic { color: var(--muted); }
+.cmd:hover .copy-ic, .cmd:focus-visible .copy-ic { color: var(--ink); }
+.cmd:active .copy-ic { transform: scale(.88); }
+.ground-inverse .cmd .copy-ic__check { color: #8fd6a4; }
+.copy-ic { flex: none; display: grid; width: 16px; height: 16px; transition: transform 120ms var(--ease), color var(--dur) var(--ease); }
+.copy-ic svg { grid-area: 1 / 1; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+  transition: transform 260ms cubic-bezier(.2, .8, .2, 1), opacity 200ms ease, filter 200ms ease; }
+.copy-ic__check { color: var(--good); stroke-width: 1.8; opacity: 0; transform: scale(.4); filter: blur(2px); }
+.copy-ic__check path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 300ms cubic-bezier(.2, .8, .2, 1) 60ms; }
+.is-copied .copy-ic__copy { opacity: 0; transform: scale(.4); filter: blur(2px); }
+.is-copied .copy-ic__check { opacity: 1; transform: none; filter: none; }
+.is-copied .copy-ic__check path { stroke-dashoffset: 0; }
+/* the copy buttons' label rolls on copy; the label box eases to its new width */
+.btn[data-copy] { overflow: hidden; }
+.swap { display: inline-grid; justify-items: start; white-space: nowrap; transition: width 280ms cubic-bezier(.2, .8, .2, 1); }
+.swap { position: relative; }
+.swap__t { grid-area: 1 / 1; }
+.swap__t.is-out { position: absolute; left: 0; top: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .copy-ic svg, .copy-ic__check path, .swap { transition: none; }
+}
 .hero .btn-row { margin-top: var(--s-4); }
 .hero__proof { margin-top: var(--s-5); font-size: var(--t-small); color: var(--muted); max-width: 44ch; }
 
@@ -294,7 +316,7 @@ h1, h2, h3 { text-wrap: balance; }
   .ask__q { font-size: 20px; }
   main > #enums { --hm: 2; }
   main > #enums { display: flex; flex-direction: column; }
-  main > #enums > .wrap { flex: 1; display: flex; flex-direction: column; width: 100%; }
+  main > #enums > .wrap { flex: 1; display: flex; flex-direction: column; }
   main > #enums .grid { flex: 1; align-content: space-between; }
   .hero .ide__body { grid-template-columns: minmax(0, 1fr); }
   .hero .ide__tree, .hero .ide__note { display: none; }
@@ -353,7 +375,7 @@ h1, h2, h3 { text-wrap: balance; }
         <svg data-icon="dark" viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 12.5A6.5 6.5 0 0 1 7.5 4.5a6.5 6.5 0 1 0 8 8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
         <svg data-icon="light" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.5v2.5M10 16v2.5M1.5 10H4M16 10h2.5M4 4l1.8 1.8M14.2 14.2 16 16M4 16l1.8-1.8M14.2 5.8 16 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
       </button>
-      <button class="btn btn--primary" type="button" data-copy>Copy install command</button>
+      <button class="btn btn--primary" type="button" data-copy><span class="swap" aria-live="polite"><span class="swap__t">Copy install command</span></span></button>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -368,9 +390,9 @@ h1, h2, h3 { text-wrap: balance; }
       <div class="hero__text span-5">
         <h1 id="hero-h">Your agent puts Flutter files where they belong</h1>
         <p class="hero__lead">Your agent works out the folder architecture already in <code>lib/</code>, or asks which one you want, and keeps to it in every session. Two open-source Agent Skills: one for folders, one for Dart enums.</p>
-        <p class="cmd">npx skills add Gospel011/flutter-folder-architecture --skill "*"</p>
+        <button class="cmd" type="button" data-copy-cmd title="npx skills add Gospel011/flutter-folder-architecture --skill &quot;*&quot;" aria-label="Copy command: npx skills add Gospel011/flutter-folder-architecture --skill &quot;*&quot;"><span class="cmd__text">npx skills add Gospel011/flutter-folder-architecture --skill "*"</span><span class="copy-ic" aria-hidden="true"><svg class="copy-ic__copy" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="2"/><path d="M10.5 3.2A1.8 1.8 0 0 0 8.8 2H4a2 2 0 0 0-2 2v4.8a1.8 1.8 0 0 0 1.2 1.7"/></svg><svg class="copy-ic__check" viewBox="0 0 16 16"><path d="M3 8.4 6.4 11.6 13 4.6" pathLength="1"/></svg></span></button>
         <div class="btn-row">
-          <button class="btn btn--primary" type="button" data-copy>Copy install command<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button>
+          <button class="btn btn--primary" type="button" data-copy><span class="swap" aria-live="polite"><span class="swap__t">Copy install command</span></span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button>
           <a class="btn btn--secondary" href="https://github.com/Gospel011/flutter-folder-architecture">View on GitHub</a>
         </div>
         <p class="hero__proof">Works with Claude Code, Codex, Cursor, OpenCode, Gemini CLI, GitHub Copilot, Windsurf, Cline and other agents that support Agent Skills. MIT licensed.</p>
@@ -642,7 +664,7 @@ h1, h2, h3 { text-wrap: balance; }
           <h2 id="enums-h">Enums that survive a database and an API</h2>
           <p>For any Dart code, Flutter or not. The label users see, the value you store and the value the API sends get three names: <code>displayName</code>, <code>localName</code> and <code>remoteName</code>.</p>
           <p>It never stores <code>.index</code> or relies on <code>.name</code>. Unknown and legacy values are handled on purpose and never fall back to the first value in the list.</p>
-          <p class="cmd">npx skills add Gospel011/flutter-folder-architecture --skill dart-enums</p>
+          <button class="cmd" type="button" data-copy-cmd title="npx skills add Gospel011/flutter-folder-architecture --skill dart-enums" aria-label="Copy command: npx skills add Gospel011/flutter-folder-architecture --skill dart-enums"><span class="cmd__text">npx skills add Gospel011/flutter-folder-architecture --skill dart-enums</span><span class="copy-ic" aria-hidden="true"><svg class="copy-ic__copy" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="2"/><path d="M10.5 3.2A1.8 1.8 0 0 0 8.8 2H4a2 2 0 0 0-2 2v4.8a1.8 1.8 0 0 0 1.2 1.7"/></svg><svg class="copy-ic__check" viewBox="0 0 16 16"><path d="M3 8.4 6.4 11.6 13 4.6" pathLength="1"/></svg></span></button>
         </div>
         <div class="span-6 start-7 enum-box" data-ui data-steps="3" data-ms="2000" role="img" aria-label="OrderStatus gains a cancelled value at the top. An order stored by index 1 now reads pending, which is wrong; an order stored by its local name shipped still reads shipped">
           <div class="code" aria-hidden="true"><span class="k2">enum</span> <span class="f">OrderStatus</span> {
@@ -695,7 +717,7 @@ h1, h2, h3 { text-wrap: balance; }
     <div class="closing__cta close--word">
       <div class="section-head--split">
         <div><h2 id="close-h">Give your agent the map before the next feature</h2><p class="t-lead">Free and MIT licensed. Install for every project with <code>-g</code>, or pick agents with <code>-a claude-code -a cursor</code>.</p></div>
-        <button class="btn btn--primary" type="button" data-copy>Copy install command<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button>
+        <button class="btn btn--primary" type="button" data-copy><span class="swap" aria-live="polite"><span class="swap__t">Copy install command</span></span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button>
       </div>
       <p class="close__word" aria-hidden="true">lib/</p>
     </div>
@@ -717,13 +739,47 @@ h1, h2, h3 { text-wrap: balance; }
 const CMD = 'npx skills add Gospel011/flutter-folder-architecture --skill "*"';
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* copy the install command; the label says so for two seconds */
+/* copy the install command. The button's label rolls to "Copied" and back (the old line drops out
+   blurred, the new one drops in from above) while the button eases to the new width; the icon at the
+   end of each command line (the whole line is a button that copies it) swaps to a check. Both go back after two seconds. */
+const copyCmd = async () => { try { await navigator.clipboard.writeText(CMD); return true; } catch { return false; } };
+const ROLL = 'cubic-bezier(.2, .8, .2, 1)';
+function roll(box, text) {
+  const cur = box.querySelector('.swap__t:not(.is-out)');
+  if (!cur || cur.textContent === text) return;
+  const from = box.getBoundingClientRect().width;
+  const next = document.createElement('span');
+  next.className = 'swap__t'; next.textContent = text;
+  cur.classList.add('is-out'); cur.setAttribute('aria-hidden', 'true');
+  box.append(next);
+  if (reduce) { cur.remove(); return; }
+  box.style.width = 'auto';
+  const to = box.getBoundingClientRect().width;
+  box.style.width = from + 'px';
+  box.getBoundingClientRect();
+  box.style.width = to + 'px';
+  clearTimeout(box._w); box._w = setTimeout(() => { box.style.width = ''; }, 320);
+  cur.animate([{ transform: 'none', opacity: 1, filter: 'blur(0)' },
+               { transform: 'translateY(.8em)', opacity: 0, filter: 'blur(3px)' }],
+              { duration: 200, easing: 'cubic-bezier(.4, 0, 1, 1)', fill: 'forwards' }).finished.then(() => cur.remove());
+  next.animate([{ transform: 'translateY(-.8em)', opacity: 0, filter: 'blur(3px)' },
+                { transform: 'none', opacity: 1, filter: 'blur(0)' }],
+               { duration: 260, easing: ROLL });
+}
 document.querySelectorAll('[data-copy]').forEach((b) => {
+  const box = b.querySelector('.swap'), was = box.textContent;
   b.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(CMD); } catch { return; }
-    const node = [...b.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim());
-    const was = node.textContent; node.textContent = 'Copied';
-    setTimeout(() => { node.textContent = was; }, 2000);
+    if (!(await copyCmd())) return;
+    roll(box, 'Copied');
+    clearTimeout(b._t); b._t = setTimeout(() => roll(box, was), 2000);
+  });
+});
+document.querySelectorAll('[data-copy-cmd]').forEach((b) => {
+  const text = b.querySelector('.cmd__text').textContent, was = b.getAttribute('aria-label');
+  b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(text); } catch { return; }
+    b.classList.add('is-copied'); b.setAttribute('aria-label', 'Copied');
+    clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove('is-copied'); b.setAttribute('aria-label', was); }, 2000);
   });
 });
 
