@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-type="software" data-radius="soft" data-buttons="pill" data-motion>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="arrow" data-motion>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -11,306 +11,337 @@
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#0d1015" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3f0e8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a1917" media="(prefers-color-scheme: dark)">
 <!-- <link rel="canonical" href="https://[the site's domain]/"> -->
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
 <!-- the visitor's theme choice before the first paint: system (no attribute), dark or light -->
-<script>(()=>{try{const q=new URLSearchParams(location.search).get('theme');const t=q||localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch{}})()</script>
+<script>(()=>{try{const t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch{}})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..600&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
 <link rel="stylesheet" href="assets/layout/layout.css">
 <style>
-/* palette: start.mjs brand, light and dark; the page follows the system unless the visitor picks one */
+/* palette: warm paper, near-black ink, one Flutter-like blue; a warm dark version of the same for dark mode */
 :root {
-  --p-bg: #f6f7f9; --p-surface: #eceef2; --p-ink: #10141a; --p-muted: #46494f;
-  --p-accent: #0175c2; --p-accent-ink: #f6f7f9; --p-action: #0175c2; --p-action-ink: #f6f7f9;
-  --p-inv-bg: #10141a; --p-inv-surface: #1d2127; --p-inv-ink: #f6f7f9; --p-inv-muted: #aaaeb4;
-  --p-inv-accent: #54c5f8; --p-inv-accent-ink: #10141a; --p-inv-action: #54c5f8; --p-inv-action-ink: #10141a;
-  --win: #ffffff; --win-side: #f3f4f7; --good: #1f7a45; --good-bg: #e2f2e8; --bad: #b3261e; --bad-bg: #fbe5e2;
-  --glow: rgb(1 117 194 / .16);
-  --font-display: "Rubik", system-ui, sans-serif;
-  --font-text: "Rubik", system-ui, sans-serif;
+  --p-bg: #f3f0e8; --p-surface: #e7e4dc; --p-ink: #1d1c1a; --p-muted: #4a4844;
+  --p-accent: #0b5cad; --p-accent-ink: #f3f0e8; --p-action: #0b5cad; --p-action-ink: #f3f0e8;
+  --p-inv-bg: #1d1c1a; --p-inv-surface: #292826; --p-inv-ink: #f3f0e8; --p-inv-muted: #b8b4ab;
+  --p-inv-accent: #f3f0e8; --p-inv-accent-ink: #1d1c1a; --p-inv-action: #f3f0e8; --p-inv-action-ink: #1d1c1a;
+  --win: #fbfaf7; --win-side: #f5f3ee; --win-ink: #1d1c1a; --win-muted: #4a4844; --win-line: rgb(0 0 0 / .08); --win-ask: #ece9e1;
+  --good: #23653a; --good-bg: #e4f0e6; --bad: #9d2f1f; --bad-bg: #f8e5e1; --new: #0b4f94; --new-bg: rgb(11 92 173 / .1);
+  --win-shadow: 0 0 0 1px rgb(0 0 0 / .08), 0 30px 60px -30px rgb(40 30 10 / .35);
+  --font-display: "Instrument Sans", system-ui, sans-serif;
+  --font-text: "Instrument Sans", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --display-weight: 500;
+  --display-weight: 600;
   --display-tracking: -0.02em;
   --display-tracking-xl: -0.03em;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --p-bg: #0d1015; --p-surface: #161a21; --p-ink: #eef0f3; --p-muted: #aaaeb4;
-    --p-accent: #54c5f8; --p-accent-ink: #0d1015; --p-action: #54c5f8; --p-action-ink: #0d1015;
-    --win: #12161c; --win-side: #0f1318; --good: #5fd08f; --good-bg: rgb(95 208 143 / .12); --bad: #ff8a7e; --bad-bg: rgb(255 138 126 / .12);
-    --glow: rgb(84 197 248 / .18);
+    --p-bg: #1a1917; --p-surface: #24231f; --p-ink: #efece4; --p-muted: #b8b4ab;
+    --p-accent: #8fbdf0; --p-accent-ink: #1a1917; --p-action: #8fbdf0; --p-action-ink: #1a1917;
+    --p-inv-bg: #0f0e0d; --p-inv-surface: #1d1c1a; --p-inv-ink: #efece4; --p-inv-muted: #b8b4ab;
+    --p-inv-accent: #efece4; --p-inv-accent-ink: #0f0e0d; --p-inv-action: #efece4; --p-inv-action-ink: #0f0e0d;
+    --win: #22211e; --win-side: #1d1c1a; --win-ink: #efece4; --win-muted: #b8b4ab; --win-line: rgb(255 255 255 / .08); --win-ask: #2e2d29;
+    --good: #8fd6a4; --good-bg: rgb(143 214 164 / .13); --bad: #f3a597; --bad-bg: rgb(243 165 151 / .13); --new: #a9cdf3; --new-bg: rgb(143 189 240 / .14);
+    --win-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 30px 60px -30px rgb(0 0 0 / .6);
   }
 }
 :root[data-theme="dark"] {
-  --p-bg: #0d1015; --p-surface: #161a21; --p-ink: #eef0f3; --p-muted: #aaaeb4;
-  --p-accent: #54c5f8; --p-accent-ink: #0d1015; --p-action: #54c5f8; --p-action-ink: #0d1015;
-  --win: #12161c; --win-side: #0f1318; --good: #5fd08f; --good-bg: rgb(95 208 143 / .12); --bad: #ff8a7e; --bad-bg: rgb(255 138 126 / .12);
-  --glow: rgb(84 197 248 / .18);
+  --p-bg: #1a1917; --p-surface: #24231f; --p-ink: #efece4; --p-muted: #b8b4ab;
+  --p-accent: #8fbdf0; --p-accent-ink: #1a1917; --p-action: #8fbdf0; --p-action-ink: #1a1917;
+  --p-inv-bg: #0f0e0d; --p-inv-surface: #1d1c1a; --p-inv-ink: #efece4; --p-inv-muted: #b8b4ab;
+  --p-inv-accent: #efece4; --p-inv-accent-ink: #0f0e0d; --p-inv-action: #efece4; --p-inv-action-ink: #0f0e0d;
+  --win: #22211e; --win-side: #1d1c1a; --win-ink: #efece4; --win-muted: #b8b4ab; --win-line: rgb(255 255 255 / .08); --win-ask: #2e2d29;
+  --good: #8fd6a4; --good-bg: rgb(143 214 164 / .13); --bad: #f3a597; --bad-bg: rgb(243 165 151 / .13); --new: #a9cdf3; --new-bg: rgb(143 189 240 / .14);
+  --win-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 30px 60px -30px rgb(0 0 0 / .6);
 }
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<!-- page CSS: only what sits inside a visual -->
 <style>
-/* ------------------------------------------------------------------ type */
-code, .mono, .win, .cmd { font-family: var(--font-mono); }
-code { font-size: .9em; }
-h1, h2, h3 { font-weight: var(--display-weight); }
-.hero h1 { font-size: clamp(42px, 5.4vw, 80px); line-height: 1.04; letter-spacing: var(--display-tracking-xl); font-weight: 600; max-width: 15ch; margin-inline: auto; text-wrap: balance; }
-.hero h1 .accent { color: var(--accent); }
-.label { font: 500 13px/1.3 var(--font-mono); color: var(--muted); }
+/* mono for every path, folder and command */
+code, .cmd, .ide, .row-label, .fpanel { font-family: var(--font-mono); }
+code { font-size: .92em; }
+h1, h2, h3 { text-wrap: balance; }
+.grid > *, .hero__text, .ide, .ide__tree, .ide__main { min-width: 0; }
 
-/* ------------------------------------------------------------------ nav extras */
-.theme-btn { width: 44px; height: 44px; border-radius: 99px; border: 1px solid var(--line-strong); background: transparent; color: var(--ink); display: grid; place-items: center; cursor: pointer; }
+/* the theme button: system, dark, light */
+.theme-btn { width: 44px; height: 44px; border: 1px solid var(--line-strong); border-radius: var(--r-btn); background: transparent; color: var(--ink); display: grid; place-items: center; cursor: pointer; }
 .theme-btn svg { width: 18px; height: 18px; }
 .theme-btn [data-icon] { display: none; }
 .theme-btn[data-mode="system"] [data-icon="system"], .theme-btn[data-mode="dark"] [data-icon="dark"], .theme-btn[data-mode="light"] [data-icon="light"] { display: block; }
 
-/* ------------------------------------------------------------------ hero */
-.hero--fly { text-align: center; overflow: hidden; }
-.hero--fly::before { content: ""; position: absolute; inset: auto 0 0 0; height: 60%; pointer-events: none;
-  background: radial-gradient(50% 60% at 50% 100%, var(--glow), transparent 70%); }
-.hero--fly > .wrap { position: relative; z-index: 1; height: 100%; }
-.hero--fly > .wrap > .hero-text { display: flex; flex-direction: column; height: 100%; }
-.hero--fly h1, .hero--fly .hero__lead { margin-block: 0; }
-.hero--fly .hero__lead { margin: var(--s-5) auto 0 !important; max-width: 46ch; text-align: center; color: var(--muted); }
-.hero-cta { margin-top: var(--s-6); display: flex; gap: var(--s-3); justify-content: center; align-items: center; flex-wrap: wrap; }
-.cmd { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 16px; border-radius: 99px; border: 1px solid var(--line-strong);
-  font-size: 13px; color: var(--ink); background: color-mix(in oklab, var(--surface) 60%, transparent); white-space: nowrap; max-width: 100%; overflow: hidden; }
-.close-cmd .cmd, #enums .cmd { contain: inline-size; }
-.cmd::before { content: "$"; color: var(--muted); }
-.hero-stage { position: relative; overflow: hidden; margin-top: var(--s-8); flex: 1 1 0; min-height: 0; text-align: left;
-  -webkit-mask-image: linear-gradient(#000 calc(100% - 96px), transparent); mask-image: linear-gradient(#000 calc(100% - 96px), transparent); }
+/* the install command, shown in full above the hero's buttons */
+.cmd { display: block; max-width: 100%; padding: 12px 0; border: 0; border-block: 1px solid color-mix(in oklab, var(--ink) 18%, transparent);
+  border-radius: 0; background: none; font-size: 13px; line-height: 1.5; color: var(--ink); white-space: normal; overflow-wrap: anywhere; }
+.cmd::-webkit-scrollbar { display: none; }
+.hero .cmd { margin-top: var(--s-6); }
+.hero .btn-row { margin-top: var(--s-4); }
+.hero__proof { margin-top: var(--s-5); font-size: var(--t-small); color: var(--muted); max-width: 44ch; }
 
-/* the editor window, shared by every section */
-.win { background: var(--win); color: var(--ink); border: 1px solid var(--line-strong); border-radius: 14px; overflow: hidden; font-size: 13px; line-height: 1.6;
-  box-shadow: 0 40px 80px -40px rgb(0 0 0 / .45); }
-.win__bar { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 13px; }
-.win__bar .dots { display: flex; gap: 6px; } .win__bar .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line-strong); }
-.win__bar .grow { flex: 1; }
-.win__body { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; }
-.win__body > .win__pane { align-self: stretch; }
-.win__pane { padding: 16px 18px; min-width: 0; }
-.win__pane + .win__pane { border-left: 1px solid var(--line); background: var(--win-side); }
-.tree { display: grid; gap: 2px; }
-.tree > div { display: flex; align-items: center; gap: 10px; min-height: 28px; white-space: nowrap; }
-.section .win { font-size: 14px; }
-.section .win .tree > div { min-height: 34px; }
-.section .win__pane { padding: 20px 22px; }
-.tree .dim { color: var(--muted); }
-.slot { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 99px; border: 1px dashed var(--line-strong); color: transparent; transition: background .3s, color .3s, border-color .3s; }
-.slot.landed { border: 1px solid color-mix(in oklab, var(--accent) 45%, transparent); background: color-mix(in oklab, var(--accent) 14%, transparent); color: var(--ink); }
-.ask { padding: 10px 14px; border-radius: 12px; background: color-mix(in oklab, var(--ink) 7%, transparent); font: 400 14px/1.45 var(--font-text); }
-.log { display: grid; gap: 4px; margin-top: 12px; color: var(--muted); }
-.log span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; transform: translateY(4px); transition: opacity .3s, transform .3s; }
-.log span.on { opacity: 1; transform: none; }
-.log span::before { content: "✓ "; color: var(--good); }
-.chip { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 99px; font: 500 13px/1 var(--font-text); background: var(--good-bg); color: var(--good); white-space: nowrap; }
+/* the lit frame behind the hero window */
+.hero__art { background:
+    radial-gradient(70% 60% at 18% 12%, color-mix(in oklab, var(--surface) 70%, var(--win)), transparent 70%),
+    radial-gradient(60% 50% at 90% 100%, color-mix(in oklab, var(--surface) 82%, var(--p-accent)), transparent 70%),
+    var(--surface); }
+.hero__art > .ly-piece--note { left: var(--s-6); bottom: var(--s-6); width: 320px; z-index: 2; }
+
+/* an editor window: the agent's work in a Flutter project */
+.ide { background: var(--win); color: var(--win-ink); border-radius: 12px; overflow: hidden; font-size: 13px; line-height: 1.55; box-shadow: var(--win-shadow); }
+.ide__bar { display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 14px; border-bottom: 1px solid var(--win-line); color: var(--win-muted); font-size: 13px; }
+.ide__bar i { width: 10px; height: 10px; border-radius: 50%; background: color-mix(in oklab, var(--win-ink) 18%, var(--win)); display: inline-block; margin-right: 2px; }
+.ide__bar .grow { flex: 1; }
+.ide__body { display: grid; grid-template-columns: 230px minmax(0, 1fr); min-height: 560px; }
+.ide__tree { padding: 12px 8px; border-right: 1px solid var(--win-line); background: var(--win-side); }
+.ide__tree div { padding: 2px 8px; border-radius: 5px; white-space: nowrap; color: var(--win-muted); }
+.ide__tree .d { color: var(--win-ink); }
+.ide__tree .new { background: var(--new-bg); color: var(--new); }
+.ide__tree .new::after { content: " +"; }
+.ide__main { padding: 16px 18px; display: grid; align-content: start; gap: 10px; min-width: 0; }
+.ide__ask { padding: 10px 12px; border-radius: 8px; background: var(--win-ask); color: var(--win-ink); font-family: var(--font-text); font-size: 14px; }
+.ide__log { display: grid; gap: 2px; color: var(--win-muted); }
+.ide__log span { overflow-wrap: anywhere; }
+.hero .ide__log .pre { display: none; }
+.ide__log .ok::before { content: "✓ "; color: var(--good); }
+.ide__log b { font-weight: 500; color: var(--win-ink); }
+.hero .ide__main { padding-right: var(--ly-cut-room, 18px); }
+.ide__note { margin-top: 6px; padding-top: 10px; border-top: 1px solid var(--win-line); font-family: var(--font-text); font-size: 14px; color: var(--win-muted); }
+
+/* the result card over the window: the cycle check */
+.check { background: var(--win); color: var(--win-ink); border-radius: 10px; padding: 14px 16px; font-size: 13px; box-shadow: var(--win-shadow); }
+.check__head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; }
+.check__head b { font: 500 13px/1.3 var(--font-mono); }
+.check__line { display: flex; gap: 8px; padding: 6px 0; border-top: 1px solid var(--win-line); font-family: var(--font-text); color: var(--win-muted); }
+.check__line::before { content: "✓"; color: var(--good); }
+.check__line b { font-weight: 500; color: var(--win-ink); }
+
+.chip { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; border-radius: 99px; font: 500 13px/1 var(--font-text); background: var(--good-bg); color: var(--good); white-space: nowrap; }
 .chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 .chip--bad { background: var(--bad-bg); color: var(--bad); }
-.chip--accent { background: color-mix(in oklab, var(--accent) 15%, transparent); color: var(--accent); }
-.result { margin-top: 14px; opacity: 0; transition: opacity .4s; } .result.on { opacity: 1; }
+.chip--new { background: var(--new-bg); color: var(--new); }
 
-/* the files that fly into the tree */
-.fly-layer { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
-.fly { position: absolute; display: inline-flex; align-items: center; height: 34px; padding: 0 14px; border-radius: 99px; font: 400 13px/1 var(--font-mono);
-  background: var(--win); color: var(--ink); border: 1px solid var(--line-strong); box-shadow: 0 16px 30px -16px rgb(0 0 0 / .5);
-  animation: bob 3.2s ease-in-out infinite alternate; animation-delay: var(--d, 0s); white-space: nowrap; }
-.fly.go { animation: none; transition: transform .9s cubic-bezier(.65, 0, .2, 1), opacity .25s .8s; }
-@keyframes bob { from { translate: 0 -5px; } to { translate: 0 5px; } }
-@media (max-width: 1279px), (prefers-reduced-motion: reduce) { .fly-layer { display: none; } }
+/* hero: the payments files arrive one at a time, then the check passes (once, on load) */
+.hero .ide__tree .new, .hero .ide__log .ok, .hero .ide__note { transition: opacity .35s, transform .35s; }
+.hero:not(.is-played) .ide__tree .new:not(.on), .hero:not(.is-played) .ide__log .ok:not(.on), .hero:not(.is-played) .ide__note { opacity: 0; transform: translateY(4px); }
 
-/* ------------------------------------------------------------------ looping panels (data-steps) */
+/* looping panels: data-steps walks 0..n-1 while on screen; .in[data-in=k] shows once step k is reached */
 [data-steps] { position: relative; }
-.loop-btn { position: absolute; right: 10px; bottom: 10px; z-index: 3; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line-strong);
-  background: var(--win); color: var(--muted); display: grid; place-items: center; cursor: pointer; }
-.loop-btn svg { width: 12px; height: 12px; }
-.loop-btn:hover { color: var(--ink); }
+.in { opacity: 0; transform: translateY(5px); transition: opacity .35s, transform .35s; }
+.in[data-in="0"], [data-at~="1"] .in[data-in="1"], [data-at~="2"] .in[data-in="2"], [data-at~="3"] .in[data-in="3"], [data-at~="4"] .in[data-in="4"] { opacity: 1; transform: none; }
+.loop-btn { position: absolute; right: 8px; bottom: 8px; z-index: 3; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--win-line);
+  background: var(--win); color: var(--win-muted); display: grid; place-items: center; cursor: pointer; }
+.loop-btn svg { width: 11px; height: 11px; }
+.loop-btn:hover { color: var(--win-ink); }
 @media (prefers-reduced-motion: reduce) { .loop-btn { display: none; } }
-.win[data-steps] .win__pane { padding-bottom: 56px; }
-.fpanel[data-steps] { padding-bottom: 44px; }
-.in { opacity: 0; transform: translateY(6px); transition: opacity .35s, transform .35s; }
 
-/* ------------------------------------------------------------------ problem */
-.sessions .tabs-mini { display: flex; gap: 6px; }
-.tabs-mini span { padding: 4px 10px; border-radius: 99px; font: 500 13px/1 var(--font-text); color: var(--muted); }
-.sessions[data-at~="0"]:not([data-at~="1"]) .tabs-mini span:first-child,
-.sessions[data-at~="1"] .tabs-mini span:last-child { background: var(--line); color: var(--ink); }
-.swap { position: relative; }
-.swap > .tree { transition: opacity .45s, transform .45s; }
-.swap > .tree + .tree { position: absolute; inset: 16px 18px; }
-.sessions:not([data-at~="1"]) .swap > .tree + .tree, .sessions[data-at~="1"] .swap > .tree:first-child { opacity: 0; transform: translateY(8px); }
-.tree .row-b { justify-content: space-between; }
-.problem-visual { display: grid; gap: var(--s-4); align-content: start; }
+/* problem: the same request, two sessions without the skill, one layout with it */
+.wrong { padding: var(--s-7); display: grid; gap: var(--s-6); align-content: start; }
+.wrong .ide__body { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+.wrong .ide__tree { border-right: 0; padding: 16px 12px; font-size: 14px; line-height: 2; overflow: hidden; }
+.wrong .ide__tree div { display: flex; justify-content: space-between; gap: 12px; }
+.wrong .ide__tree .tree-set { display: block; padding: 0; }
+.lit { background: radial-gradient(70% 60% at 18% 12%, color-mix(in oklab, var(--surface) 70%, var(--win)), transparent 70%), var(--surface); border-radius: var(--r-lg); }
+.tabs-mini { display: flex; gap: 4px; }
+.tabs-mini span { padding: 3px 9px; border-radius: 99px; font: 500 12px/1.2 var(--font-text); }
+.sessions:not([data-at~="1"]) .tabs-mini span:first-child, .sessions[data-at~="1"] .tabs-mini span:last-child { background: var(--win-ask); color: var(--win-ink); }
+.swap { display: grid; }
+.swap > .tree-set { grid-area: 1 / 1; transition: opacity .45s; }
+.sessions:not([data-at~="1"]) .swap > .tree-set + .tree-set, .sessions[data-at~="1"] .swap > .tree-set:first-child { opacity: 0; }
 
-/* ------------------------------------------------------------------ features: six cards, each with its loop */
-.fcards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); }
-.fcard { display: grid; grid-template-rows: auto auto 1fr auto; gap: var(--s-3); padding: var(--s-5); border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line); }
-.fcard h3 { margin: 0; font-size: var(--t-card); line-height: 1.25; }
-.fcard p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.55; }
-.fpanel { margin-top: var(--s-2); height: 200px; border-radius: 12px; background: var(--win); border: 1px solid var(--line); padding: 14px 16px; overflow: hidden; font: 400 13px/1.6 var(--font-mono); }
-.fpanel .tree > div { min-height: 24px; }
-.fpanel .ask { font-size: 13px; padding: 8px 12px; }
-.qa { display: grid; gap: 6px; margin-top: 10px; }
-.qa div { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; border-bottom: 1px solid var(--line); }
-.qa b { font-weight: 500; color: var(--accent); }
-[data-at~="1"]:not([data-at~="2"]) .scan { background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--accent) 22%, transparent), transparent) no-repeat; background-size: 50% 100%; animation: scan 1.1s linear 1 both; }
-@keyframes scan { from { background-position: -100% 0; } to { background-position: 200% 0; } }
-/* step reveals: .in[data-in="k"] shows once step k is reached */
-[data-at~="1"] .in[data-in="1"], [data-at~="2"] .in[data-in="2"], [data-at~="3"] .in[data-in="3"], [data-at~="4"] .in[data-in="4"] { opacity: 1; transform: none; }
-.in[data-in="0"] { opacity: 1; transform: none; }
-/* patterns: three folder sets, one shown */
-.pat-tabs { display: flex; gap: 6px; margin-bottom: 10px; font-family: var(--font-text); }
-.pat-tabs span { padding: 4px 10px; border-radius: 99px; font-size: 13px; font-weight: 500; color: var(--muted); }
-.pat-sets { position: relative; }
-.pat-sets .tree { transition: opacity .35s; }
-.pat-sets .tree + .tree { position: absolute; inset: 0; }
-[data-pat] .pat-sets .tree { opacity: 0; }
-[data-pat="0"] .pat-sets .tree:nth-child(1), [data-pat="1"] .pat-sets .tree:nth-child(2), [data-pat="2"] .pat-sets .tree:nth-child(3) { opacity: 1; }
-[data-pat="0"] .pat-tabs span:nth-child(1), [data-pat="1"] .pat-tabs span:nth-child(2), [data-pat="2"] .pat-tabs span:nth-child(3) { background: color-mix(in oklab, var(--accent) 15%, transparent); color: var(--accent); }
-.pat-sets .new { color: var(--accent); }
-/* cycles */
-.graph { width: 100%; height: 132px; color: var(--muted); }
-.graph .node rect { fill: var(--surface); stroke: var(--line-strong); }
-.graph .node text { fill: var(--ink); font: 500 13px var(--font-mono); }
+/* features as ruled rows: the name in mono, the benefit, the detail, and a small panel that plays it */
+.feat { list-style: none; margin: 0; padding: 0; }
+.feat > li { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g, 24px); align-items: stretch; padding-block: 14px; }
+.feat > li + li { border-top: 1px solid var(--line); }
+.feat > li:first-child { padding-top: 0; }
+.feat > li:last-child { padding-bottom: 0; }
+.feat .row-label { font-size: 13px; color: var(--muted); }
+.feat .row-text { grid-column: 1 / span 6; display: flex; flex-direction: column; gap: var(--s-2); }
+.feat h3 { margin: 0; }
+.feat p { margin: 0; color: var(--muted); }
+.feat .fpanel { grid-column: 7 / span 6; height: auto; min-height: 146px; }
+#features .section-head, #rules .section-head { margin-bottom: var(--s-6); }
+.fpanel { height: 150px; border-radius: 10px; background: var(--win); color: var(--win-ink); box-shadow: var(--win-shadow); padding: 12px 16px; overflow: hidden; font-size: 13px; line-height: 1.6; }
+.fpanel .tree > div { white-space: nowrap; min-height: 20px; line-height: 20px; }
+.fpanel .dim { color: var(--win-muted); }
+.fpanel .ask-line { padding: 6px 10px; border-radius: 8px; background: var(--win-ask); font-family: var(--font-text); }
+.scanrow { transition: background .3s; border-radius: 4px; margin: 0 -6px; padding: 0 6px; }
+[data-at~="1"]:not([data-at~="2"]) .scanrow { background: var(--new-bg); }
+.qa { display: grid; gap: 2px; margin-top: 8px; }
+.qa div { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; border-bottom: 1px solid var(--win-line); }
+.qa b { font-weight: 500; color: var(--new); }
+.pat-tabs { display: flex; gap: 6px; margin-bottom: 6px; font-family: var(--font-text); }
+.pat-tabs span { padding: 2px 9px; border-radius: 99px; font-size: 12px; font-weight: 500; color: var(--win-muted); }
+.pat-sets { display: grid; }
+.pat-sets > .tree { grid-area: 1 / 1; opacity: 0; transition: opacity .35s; }
+.pat-sets .hl { color: var(--new); }
+[data-pat="0"] .pat-sets > .tree:nth-child(1), [data-pat="1"] .pat-sets > .tree:nth-child(2), [data-pat="2"] .pat-sets > .tree:nth-child(3) { opacity: 1; }
+[data-pat="0"] .pat-tabs span:nth-child(1), [data-pat="1"] .pat-tabs span:nth-child(2), [data-pat="2"] .pat-tabs span:nth-child(3) { background: var(--new-bg); color: var(--new); }
+.graph { width: 100%; height: 106px; color: var(--win-muted); }
+.graph .node rect { fill: var(--win-side); stroke: color-mix(in oklab, var(--win-ink) 25%, transparent); }
+.graph .node text { fill: var(--win-ink); font: 500 12px var(--font-mono); }
 .graph .e { fill: none; stroke: currentColor; stroke-width: 1.5; marker-end: url(#arrow); transition: opacity .4s, color .4s; }
 [data-at~="1"]:not([data-at~="2"]) .graph .e-cycle { color: var(--bad); stroke-width: 2.2; }
 [data-at~="2"] .graph .e-cycle { opacity: 0; }
 .graph .e-new { opacity: 0; color: var(--good); stroke-width: 2.2; }
 [data-at~="2"] .graph .e-new { opacity: 1; }
-.cyc-status { position: relative; min-height: 24px; margin-top: 6px; }
-.cyc-status .chip { position: absolute; left: 0; top: 0; transition: opacity .3s; opacity: 0; }
-.cyc-status .chip--wait { opacity: 1; background: var(--line); color: var(--muted); }
-[data-at~="1"] .cyc-status .chip--wait { opacity: 0; }
-[data-at~="1"]:not([data-at~="2"]) .cyc-status .chip--bad, [data-at~="2"] .cyc-status .chip--ok { opacity: 1; }
-/* backend swap */
-.swapline { position: relative; height: 24px; margin-top: 4px; }
-.swapline span { position: absolute; left: 0; transition: opacity .35s, transform .35s; white-space: nowrap; }
-.swapline .api { opacity: 0; transform: translateY(6px); }
-[data-at~="1"] .swapline .fake { opacity: 0; transform: translateY(-6px); }
-[data-at~="1"] .swapline .api { opacity: 1; transform: none; color: var(--good); }
-.code-k { color: var(--accent); } .code-c { color: var(--muted); }
-.okrows { display: grid; gap: 4px; margin-top: 14px; }
+.cyc { display: grid; margin-top: 4px; }
+.cyc > .chip { grid-area: 1 / 1; justify-self: start; opacity: 0; transition: opacity .3s; }
+.cyc > .chip--wait { opacity: 1; background: var(--win-ask); color: var(--win-muted); }
+[data-at~="1"] .cyc > .chip--wait { opacity: 0; }
+[data-at~="1"]:not([data-at~="2"]) .cyc > .chip--bad, [data-at~="2"] .cyc > .chip--ok { opacity: 1; }
+.swapline { display: grid; margin-top: 4px; }
+.swapline > span { grid-area: 1 / 1; white-space: nowrap; transition: opacity .35s, transform .35s; }
+.swapline .api { opacity: 0; transform: translateY(5px); color: var(--good); }
+[data-at~="1"] .swapline .fake { opacity: 0; transform: translateY(-5px); }
+[data-at~="1"] .swapline .api { opacity: 1; transform: none; }
+.fpanel .k { color: var(--new); }
+.okrows { display: grid; gap: 2px; margin-top: 12px; }
 .okrows div { display: flex; justify-content: space-between; gap: 8px; }
+@media (max-width: 1023px) {
+  .feat > li { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-3); }
+  .feat .row-text, .feat .fpanel { grid-column: 1; }
+}
 
-/* ------------------------------------------------------------------ structure */
-#structure .win { height: 100%; }
-#structure .win__body { grid-template-columns: 360px minmax(0, 1fr); height: calc(100% - 40px); }
-#structure .win__pane:first-child { background: var(--win-side); }
-#structure .win__pane + .win__pane { background: var(--win); }
-.tree-btn { all: unset; box-sizing: border-box; display: block; width: 100%; padding: 3px 10px; border-radius: 8px; cursor: pointer; white-space: pre; color: var(--ink); font: 400 14px/1.6 var(--font-mono); }
-.tree-btn:hover { background: var(--line); }
+/* the structure window: click a folder, read what goes in it */
+#structure .ide { height: 100%; }
+#structure .ide__body { grid-template-columns: 340px minmax(0, 1fr); min-height: 0; height: calc(100% - 38px); }
+#structure .ide__tree { padding: 14px 10px; font-size: 14px; line-height: 1.5; overflow: hidden; }
+.tree-btn { all: unset; box-sizing: border-box; display: block; width: 100%; padding: 3px 8px; border-radius: 5px; cursor: pointer; white-space: pre; color: var(--win-ink); }
+.tree-btn:hover { background: var(--win-line); }
 .tree-btn[aria-pressed="true"] { background: var(--action); color: var(--action-ink); }
 .tree-btn:focus-visible { outline: 2px solid var(--action); outline-offset: 1px; }
-.tree-file { padding: 3px 10px; white-space: pre; color: var(--muted); font: 400 14px/1.6 var(--font-mono); }
-.folder-note { padding: 24px 32px; display: grid; align-content: start; gap: 14px; font-family: var(--font-text); }
+.tree-file { padding: 3px 8px; white-space: pre; color: var(--win-muted); }
+.folder-note { padding: 32px 40px; display: grid; align-content: start; gap: 16px; font-family: var(--font-text); }
+.folder-note__path { font: 400 14px/1.4 var(--font-mono); color: var(--win-muted); margin: 0; }
 .folder-note h3 { margin: 0; font-size: var(--t-h3); }
 .folder-note p { margin: 0; font-size: 16px; line-height: 1.6; max-width: 52ch; }
-.folder-note ul { margin: 6px 0 0; padding: 0; list-style: none; font: 400 14px/1.9 var(--font-mono); color: var(--muted); }
-.folder-note li { animation: rise .35s both; animation-delay: calc(var(--i) * 70ms); }
+.folder-note ul { margin: 8px 0 0; padding: 0; list-style: none; font: 400 14px/1.9 var(--font-mono); color: var(--win-muted); }
+.folder-note li { animation: rise .35s both; animation-delay: calc(var(--i, 0) * 70ms); }
 @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .folder-note li { animation: none; } }
-@media (max-width: 1023px) { #structure .win__body { grid-template-columns: minmax(0, 1fr); } #structure .win__pane + .win__pane { border-left: 0; border-top: 1px solid var(--line); } }
-@media (max-width: 639px) { #structure .win__pane + .win__pane { display: none; } }
-
-/* ------------------------------------------------------------------ restraint */
-.rs { position: relative; min-height: 236px; }
-.rs .tree { transition: opacity .45s; }
-.rs .tree + .tree { position: absolute; inset: 0; opacity: 0; }
-[data-at~="3"] .rs .tree:first-child { opacity: 0; } [data-at~="3"] .rs .tree + .tree { opacity: 1; }
-.rs .new { color: var(--accent); }
-.rs-rules { display: grid; gap: 8px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
-.rs-rule { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; min-height: 34px; }
-.rs-note { margin: 10px 0 0; font: 400 15px/1.4 var(--font-text); color: var(--muted); }
-
-/* ------------------------------------------------------------------ enums */
-.enum-demo .win__body { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
-.enum-code div { white-space: pre; min-height: 24px; }
-.enum-code .added { max-height: 0; min-height: 0; opacity: 0; overflow: hidden; transition: max-height .4s, opacity .4s; background: var(--good-bg); border-radius: 4px; }
-[data-at~="1"] .enum-code .added { max-height: 24px; min-height: 24px; opacity: 1; }
-.db { display: grid; gap: 14px; align-content: start; font-family: var(--font-text); }
-.db__row { padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--win); }
-.db__row .mono { font-size: 13px; color: var(--muted); }
-.db__val { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 6px; font-size: 15px; }
-.db__val .now { display: none; }
-[data-at~="2"] .db__val .then { display: none; } [data-at~="2"] .db__val .now { display: inline-flex; }
-
-/* ------------------------------------------------------------------ usage */
-.usage-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-6); align-items: start; }
-.prompts { display: grid; gap: 8px; }
-.prompt-btn { all: unset; box-sizing: border-box; cursor: pointer; padding: 16px 18px; border-radius: 14px; border: 1px solid var(--line); font: 400 17px/1.4 var(--font-text); color: var(--muted); }
-.prompt-btn:hover { color: var(--ink); }
-.prompt-btn[aria-pressed="true"] { color: var(--ink); border-color: color-mix(in oklab, var(--accent) 50%, transparent); background: color-mix(in oklab, var(--accent) 8%, transparent); }
-.prompt-btn:focus-visible { outline: 2px solid var(--action); }
-.agent .win__body { grid-template-columns: minmax(0, 1fr); min-height: 460px; }
-.agent-input { display: flex; align-items: center; gap: 4px; min-height: 52px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line-strong); font: 400 16px/1.4 var(--font-text); }
-.agent-input .caret { flex: none; width: 2px; height: 18px; background: var(--accent); animation: blink 1s steps(1) infinite; }
-@keyframes blink { 50% { opacity: 0; } }
-.agent-out { display: grid; gap: 8px; margin-top: 18px; color: var(--muted); font-size: 14px; }
-.agent-out span { opacity: 0; transform: translateY(4px); transition: opacity .3s, transform .3s; }
-.agent-out span.on { opacity: 1; transform: none; }
-.agent-out span::before { content: "✓ "; color: var(--good); }
-
-/* ------------------------------------------------------------------ close */
-#enums .cmd { width: 100%; height: auto; min-height: 44px; padding: 10px 16px; border-radius: 14px; white-space: normal; overflow-wrap: anywhere; line-height: 1.5; }
-.footer__lede { font-family: var(--font-text) !important; font-size: 16px !important; font-weight: 400 !important; color: var(--muted); }
-.close-cmd { display: flex; gap: var(--s-3); flex-wrap: wrap; align-items: center; margin-top: var(--s-6); }
-.close-cmd .cmd { height: 52px; font-size: 14px; padding: 0 20px; width: min(600px, 100%); }
-
-/* ------------------------------------------------------------------ small screens */
 @media (max-width: 1023px) {
-  .fcards { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .usage-grid { grid-template-columns: minmax(0, 1fr); }
+  #structure .ide, #structure .ide__body { height: auto; }
+  #structure .ide__body { grid-template-columns: minmax(0, 1fr); }
+  #structure .ide__tree { border-right: 0; border-bottom: 1px solid var(--win-line); }
 }
+
+/* restraint: the statement, and the folders that wait (each crossed out in turn) */
+#restraint .big { font-size: clamp(56px, 10.4vw, 164px); line-height: .94; letter-spacing: var(--display-tracking-xl); margin: 0; }
+#restraint .grid { margin-top: var(--s-8); }
+#restraint .measure { margin: 0; font-size: var(--t-lead); line-height: 1.5; }
+.waits-box { position: relative; }
+.waits { list-style: none; margin: 0; padding: 4px 18px; font: 400 15px/1 var(--font-mono); }
+.waits li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; }
+.waits li + li { border-top: 1px solid var(--win-line); }
+.waits .w { position: relative; color: var(--win-ink); }
+.waits .w::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .45s; }
+.waits:not([data-steps]) .w::after, .waits[data-at~="1"] li:nth-child(1) .w::after, .waits[data-at~="2"] li:nth-child(2) .w::after, .waits[data-at~="3"] li:nth-child(3) .w::after, .waits[data-at~="4"] li:nth-child(4) .w::after, .waits[data-at~="5"] li:nth-child(5) .w::after { transform: scaleX(1); }
+.waits li > span:last-child { font-family: var(--font-text); font-size: 14px; color: var(--win-muted); text-align: right; }
+.waits-box .loop-btn { top: 4px; bottom: auto; right: 8px; }
+
+/* dart-enums: the code on the dark band, and what a stored index does when a value is added */
+.enum-box { display: grid; gap: var(--s-4); }
+.code { background: #121110; border-radius: var(--r-lg); padding: 24px 28px; font: 400 13px/1.75 var(--font-mono); color: #d8d4ca; overflow: hidden; white-space: pre;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / .08); }
+.code .k2 { color: #8fb4e6; } .code .s { color: #c9b98a; } .code .c { color: #a29e95; } .code .f { color: #f3f0e8; }
+.code .added { display: block; max-height: 0; opacity: 0; overflow: hidden; transition: max-height .4s, opacity .4s; background: rgb(143 214 164 / .12); border-radius: 4px; }
+[data-at~="1"] .code .added { max-height: 28px; opacity: 1; }
+.stored { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-3); }
+.stored > div { padding: 12px 14px; border-radius: 10px; border: 1px solid rgb(255 255 255 / .14); display: grid; gap: 6px; font-family: var(--font-text); }
+.stored .mono { font: 400 13px/1.4 var(--font-mono); color: var(--muted); }
+.stored .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 15px; }
+.stored .now { display: none; }
+[data-at~="2"] .stored .then { display: none; } [data-at~="2"] .stored .now { display: inline-flex; }
+#enums .chip { background: rgb(143 214 164 / .14); color: #8fd6a4; }
+#enums .chip--bad { background: rgb(243 165 151 / .14); color: #f3a597; }
+#enums .loop-btn { background: #121110; border-color: rgb(255 255 255 / .14); color: #b8b4ab; top: 8px; bottom: auto; }
+#enums .cmd { color: var(--ink); border-color: color-mix(in oklab, var(--ink) 25%, transparent); margin-top: var(--s-6); }
+
+/* usage: four asks and what the agent did */
+.asks { display: grid; gap: var(--s-6); }
+.ask { align-items: start; }
+.ask__q { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: 24px; line-height: 1.25; letter-spacing: -0.01em; }
+.ask__out { margin: 0; padding: 12px 14px; list-style: none; border-radius: 8px; background: var(--win); color: var(--win-ink); box-shadow: var(--win-shadow); font: 400 13px/1.6 var(--font-mono); display: grid; gap: 2px; }
+.ask__out li { display: flex; gap: 8px; overflow-wrap: anywhere; min-width: 0; }
+.ask__out li::before { content: "✓"; color: var(--good); }
+
+#close .close__word { font-family: var(--font-mono); letter-spacing: -0.06em; line-height: 1.1; overflow: visible; }
+
+@media (min-width: 640px) and (max-width: 1023px) { #restraint .big { font-size: 15vw; } .waits li { padding: 18px 0; } }
 @media (max-width: 639px) {
-  .fcards { grid-template-columns: minmax(0, 1fr); gap: var(--s-3); }
-  .fpanel { height: 244px; }
-  /* three cards run past one phone screen: the section takes exactly two screens */
   main > #features, main > #rules { --hm: 2; }
-  .fcard { padding: var(--s-4); gap: var(--s-2); }
-  .fcard p { font-size: 15px; }
-  #structure .win, #structure .win__body { height: auto; }
-  .win__body, .enum-demo .win__body { grid-template-columns: minmax(0, 1fr); }
-  .win__pane + .win__pane { border-left: 0; border-top: 1px solid var(--line); }
-  .hero .win__pane + .win__pane, .enum-demo .win__pane:first-child { display: none; }
-  .cmd { font-size: 12px; }
-  .hero-cta .cmd { display: none; }
-  .tree .row-b .chip { display: none; }
-  .logo-long { display: none; }
+  .feat .fpanel { min-height: 224px; }
+  .feat > li { padding-block: var(--s-4); }
+  .wrong { padding: var(--s-4); }
+  .wrong .chip { display: none; }
+  .wrong .ide__tree { font-size: 12.5px; }
+  .code { font-size: 12px; padding: 18px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .wrong .ide__tree div { white-space: normal; overflow-wrap: anywhere; }
+  .stored { grid-template-columns: minmax(0, 1fr); }
+  .hero__proof { display: none; }
+  .hero .cmd { margin-top: var(--s-5); }
+  .asks { gap: var(--s-7); }
+  .ask { row-gap: var(--s-4); }
+  .ask__q { font-size: 20px; }
+  main > #enums { --hm: 2; }
+  main > #enums { display: flex; flex-direction: column; }
+  main > #enums > .wrap { flex: 1; display: flex; flex-direction: column; width: 100%; }
+  main > #enums .grid { flex: 1; align-content: space-between; }
+  .hero .ide__body { grid-template-columns: minmax(0, 1fr); }
+  .hero .ide__tree, .hero .ide__note { display: none; }
+  .hero .ide__log { font-size: 12px; }
+  .hero .ide__log .mid { display: none; }
+  .hero .ide__log > span:first-child, .hero .ide__log > span:nth-child(n+5) { display: none; }
+  .hero .cmd { margin-top: var(--s-4); font-size: 12px; }
+  .hero .btn-row { margin-top: var(--s-3); }
+  .tree-btn { min-height: 44px; display: flex; align-items: center; }
+  #structure .folder-note { display: none; }
   /* no bottom bar: the phone nav keeps the logo and the menu; the copy button is in the hero, the menu and the close */
+  .logo-long { display: none; }
   .nav:not(.is-open) .nav__actions { display: none; }
   .nav:not(.is-open) .nav__actions + .nav__toggle { margin-left: auto; }
-  main > section > .wrap > .fill { flex: none; }
-  .win .tree > div, .tree-file, .enum-code div { white-space: normal; overflow-wrap: anywhere; flex-wrap: wrap; height: auto; }
-  .slot { height: auto; min-height: 26px; white-space: normal; overflow-wrap: anywhere; }
-  .tree-btn { min-height: 44px; display: flex; align-items: center; white-space: normal; }
-  .swap > .tree + .tree { inset: 20px 22px; }
-  .close-cmd .cmd { display: none; }
-  .agent .win__body { min-height: 0; }
-  .prompt-btn { padding: 12px 16px; font-size: 16px; }
 }
 </style>
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 </head>
 <body>
 <!-- type: software (developer tool: Agent Skills for Flutter)
-     v2 direction (brief/references.md): dark first with light and system themes, Rubik + JetBrains Mono,
-     a bold centred hero whose files fly into the lib/ tree, one explanatory loop per section.
-     kept from the v1 deal: footer columns on the surface ground, buttons pill, mark initial. -->
+     look: v1 restored on request: warm paper, near-black ink, one Flutter-like blue, a warm dark mode that follows the system.
+     type: Instrument Sans for headings and text (no serif), JetBrains Mono for paths and code.
+     hero collage, nav mega, close word "lib/", footer dark, buttons arrow, mark initial.
+     motion: each panel plays what it explains (files landing, two sessions, the six features, struck-out folders, the enum index shift). -->
 
 <header class="nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
     <a class="nav__logo" href="#top"><span class="mark mark--initial" aria-hidden="true">F</span><span><span class="logo-long">Flutter </span>Folder Architecture</span></a>
     <nav class="nav__links" aria-label="Main">
-      <div class="nav__item"><a class="nav__link" href="#features">Features</a></div>
+      <div class="nav__item">
+        <a class="nav__link" href="#features">Skills <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">flutter-folder-architecture</p>
+              <a href="#features">Existing and new projects<span>Follows lib/ or asks once</span></a>
+              <a href="#rules">Patterns, cycles, fakes<span>The rules it keeps</span></a>
+              <a href="#structure">Feature folders<span>Every file has a place</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">dart-enums</p>
+              <a href="#enums">Safe enums<span>Survive a database and an API</span></a>
+              <a href="#usage">How you use them<span>Ask in plain words</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
       <div class="nav__item"><a class="nav__link" href="#structure">Structure</a></div>
       <div class="nav__item"><a class="nav__link" href="#enums">Enums</a></div>
       <div class="nav__item"><a class="nav__link" href="#usage">Usage</a></div>
@@ -331,94 +362,106 @@ h1, h2, h3 { font-weight: var(--display-weight); }
 </header>
 
 <main id="top">
-  <!-- HERO: the payments feature's files float around the headline, then land in their folders -->
-  <section class="hero hero--fly" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text">
-      <h1 id="hero-h">Your coding agent puts Flutter files <span class="accent">where they belong</span></h1>
-      <p class="hero__lead">Your agent works out the folder architecture already in <code>lib/</code>, or asks which one you want, and keeps to it in every session. Two open-source Agent Skills: one for folders, one for Dart enums.</p>
-      <div class="hero-cta">
-        <span class="cmd">npx skills add Gospel011/flutter-folder-architecture --skill "*"</span>
-        <button class="btn btn--primary" type="button" data-copy>Copy install command</button>
-        <a class="btn btn--secondary" href="https://github.com/Gospel011/flutter-folder-architecture">View on GitHub</a>
+  <!-- HERO: the payments feature's files arrive in their folders, then the cycle check passes -->
+  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h">Your agent puts Flutter files where they belong</h1>
+        <p class="hero__lead">Your agent works out the folder architecture already in <code>lib/</code>, or asks which one you want, and keeps to it in every session. Two open-source Agent Skills: one for folders, one for Dart enums.</p>
+        <p class="cmd">npx skills add Gospel011/flutter-folder-architecture --skill "*"</p>
+        <div class="btn-row">
+          <button class="btn btn--primary" type="button" data-copy>Copy install command<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button>
+          <a class="btn btn--secondary" href="https://github.com/Gospel011/flutter-folder-architecture">View on GitHub</a>
+        </div>
+        <p class="hero__proof">Works with Claude Code, Codex, Cursor, OpenCode, Gemini CLI, GitHub Copilot, Windsurf, Cline and other agents that support Agent Skills. MIT licensed.</p>
       </div>
-      <div class="hero-stage" data-visual>
-        <div class="win" data-ui role="img" aria-label="An editor where the agent adds a payments feature: each new file lands in its folder under lib/features/payments, the test under test/, and the feature cycle check passes">
-          <div class="win__bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>shop_app</span><span class="grow"></span></div>
-          <div class="win__body" aria-hidden="true">
-            <div class="win__pane tree">
-              <div>lib/</div>
-              <div class="dim">├─ core/</div>
-              <div class="dim">├─ shared/</div>
-              <div>└─ features/payments/</div>
-              <div>&nbsp;&nbsp;&nbsp;├─ presentation/screens/ <span class="slot" data-slot="screen">checkout_screen.dart</span></div>
-              <div>&nbsp;&nbsp;&nbsp;├─ application/ <span class="slot" data-slot="bloc">payments_bloc.dart</span></div>
-              <div>&nbsp;&nbsp;&nbsp;├─ data/repositories/ <span class="slot" data-slot="repo">payments_repository.dart</span></div>
-              <div>&nbsp;&nbsp;&nbsp;└─ data/data_sources/remote/ <span class="slot" data-slot="fake">fake_payments_remote_data_source.dart</span></div>
-              <div>test/features/payments/application/ <span class="slot" data-slot="test">payments_bloc_test.dart</span></div>
+      <div class="hero__art span-6 start-7" role="img" aria-label="An editor where the agent adds a payments feature: new files land in lib/features/payments under presentation, application and data, the test under test/, and the feature cycle check passes">
+        <div class="ly-piece ly-piece--main ide" aria-hidden="true">
+          <div class="ide__bar"><span><i></i><i></i><i></i></span><span>shop_app · lib</span></div>
+          <div class="ide__body">
+            <div class="ide__tree">
+              <div class="d">lib/</div>
+              <div class="d">├─ app/</div>
+              <div class="d">├─ core/</div>
+              <div class="d">├─ shared/</div>
+              <div class="d">└─ features/</div>
+              <div>&nbsp;&nbsp;&nbsp;├─ cart/</div>
+              <div>&nbsp;&nbsp;&nbsp;├─ catalog/</div>
+              <div class="new" data-hero="1">&nbsp;&nbsp;&nbsp;└─ payments/</div>
+              <div class="new" data-hero="1">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├─ presentation/</div>
+              <div class="new" data-hero="2">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├─ application/</div>
+              <div class="new" data-hero="3">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└─ data/</div>
+              <div>&nbsp;</div>
+              <div class="d">test/</div>
+              <div class="new" data-hero="5">└─ features/payments/</div>
             </div>
-            <div class="win__pane">
-              <div class="ask">Add a payments feature with a bloc and a repository.</div>
-              <div class="log" data-hero-log>
-                <span>Read AGENTS.md: hybrid, flutter_bloc, go_router</span>
-                <span data-for="screen">presentation/screens/checkout_screen.dart</span>
-                <span data-for="bloc">application/payments_bloc.dart</span>
-                <span data-for="repo">data/repositories/payments_repository.dart</span>
-                <span data-for="fake">data_sources/remote/fake_payments_remote_…</span>
-                <span data-for="test">test/…/payments_bloc_test.dart</span>
+            <div class="ide__main">
+              <div class="ide__ask">Add a payments feature with a bloc and a repository.</div>
+              <div class="ide__log">
+                <span>Read <b>AGENTS.md</b>: hybrid, flutter_bloc, go_router</span>
+                <span class="ok" data-hero="1"><span class="pre">features/payments/</span><span class="mid">presentation/screens/</span>checkout_screen.dart</span>
+                <span class="ok" data-hero="2"><span class="pre">features/payments/</span><span class="mid">application/</span>payments_bloc.dart</span>
+                <span class="ok" data-hero="3"><span class="pre">features/payments/</span><span class="mid">data/repositories/</span>payments_repository.dart</span>
+                <span class="ok" data-hero="4"><span class="pre">features/payments/</span>data/data_sources/remote/fake_payments_remote_data_source.dart</span>
+                <span class="ok" data-hero="5"><span class="pre">test/features/payments/</span>application/payments_bloc_test.dart</span>
               </div>
-              <div class="result" data-hero-result><span class="chip">check_feature_cycles.dart: 0 cycles</span></div>
+              <p class="ide__note">No <code>services/</code> folder and no use-case layer: the repository caches cards, so it earns its place.</p>
             </div>
           </div>
         </div>
+        <div class="ly-piece ly-piece--note check" aria-hidden="true" data-ly-steps="700">
+          <div class="check__head"><b>check_feature_cycles.dart</b><span class="chip" data-step data-step-at="3">0 cycles</span></div>
+          <div class="check__line" data-step><span>Scanned <b>3 features</b></span></div>
+          <div class="check__line" data-step><span><b>core/</b> and <b>shared/</b> import no feature</span></div>
+          <div class="check__line" data-step><span>No import loop between features</span></div>
+        </div>
       </div>
-    </div>
-      <div class="fly-layer" aria-hidden="true">
-        <span class="fly" data-to="screen" style="left:0;top:40px;--d:-.4s">checkout_screen.dart</span>
-        <span class="fly" data-to="bloc" style="left:24px;top:170px;--d:-1.1s">payments_bloc.dart</span>
-        <span class="fly" data-to="test" style="left:0;top:300px;--d:-2s">payments_bloc_test.dart</span>
-        <span class="fly" data-to="repo" style="right:0;top:70px;--d:-.8s">payments_repository.dart</span>
-        <span class="fly" data-to="fake" style="right:0;top:330px;--d:-1.6s">fake_payments_remote_data_source.dart</span>
-      </div>
-    </div>
+    </div></div>
   </section>
 
-  <!-- PROBLEM: the same request lands in a different layout each session -->
+  <!-- PROBLEM: two sessions without the skill, two layouts; with it, one -->
   <section class="section" id="problem" aria-labelledby="problem-h">
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-5 stack-5">
           <h2 id="problem-h">Agents write good Dart and put it in the wrong folders</h2>
           <p class="t-lead">Ask for a payments feature and you get a <code>services/</code> folder next to your <code>features/</code>, a repository that only forwards calls, and a <code>core/</code> file that imports a feature.</p>
-          <p class="muted">The next session picks a different layout. The code still compiles, and the project gets harder to find your way around.</p>
+          <p>The next session picks a different layout. The code still compiles, and the project gets harder to find your way around.</p>
         </div>
-        <div class="span-7 start-6 problem-visual">
-          <div data-ui class="win sessions" data-steps="2" data-ms="2800" role="img" aria-label="The same request in two sessions without the skill: session 1 adds a services folder, a forwarding repository and a core import of the cart feature; session 2 puts payments in a new top-level folder with helpers and a one-line use case">
-            <div class="win__bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>without the skill</span><span class="grow"></span><span class="tabs-mini"><span>Session 1</span><span>Session 2</span></span></div>
-            <div class="win__pane swap" aria-hidden="true">
-              <div class="tree">
-                <div class="row-b"><span>lib/services/payment_service.dart</span><span class="chip chip--bad">outside features/</span></div>
-                <div class="row-b"><span>lib/repositories/payment_repository.dart</span><span class="chip chip--bad">only forwards</span></div>
-                <div class="row-b"><span>lib/core/network/api_client.dart</span><span class="chip chip--bad">imports cart</span></div>
-                <div class="row-b"><span>lib/screens/checkout.dart</span><span class="chip chip--bad">no feature</span></div>
-                <div class="row-b"><span>lib/usecases/pay_usecase.dart</span><span class="chip chip--bad">one line</span></div>
-              </div>
-              <div class="tree">
-                <div class="row-b"><span>lib/payment/payment_manager.dart</span><span class="chip chip--bad">new layout</span></div>
-                <div class="row-b"><span>lib/helpers/payment_helper.dart</span><span class="chip chip--bad">grab bag</span></div>
-                <div class="row-b"><span>lib/usecases/pay_usecase.dart</span><span class="chip chip--bad">one line</span></div>
-                <div class="row-b"><span>lib/payment/views/checkout_view.dart</span><span class="chip chip--bad">new names</span></div>
-                <div class="row-b"><span>lib/payment/payment_cubit.dart</span><span class="chip chip--bad">no tests</span></div>
+        <div class="span-6 start-7 lit wrong" role="img" aria-label="The same request without and with the skill. Without it, session 1 adds a services folder, a forwarding repository and a core import of the cart feature, and session 2 picks another layout again. With it, everything sits in lib/features/payments in every session">
+          <div class="ide sessions" aria-hidden="true" data-steps="2" data-ms="2800">
+            <div class="ide__bar"><span><i></i><i></i><i></i></span><span>without the skill</span><span class="grow"></span><span class="tabs-mini"><span>Session 1</span><span>Session 2</span></span></div>
+            <div class="ide__body">
+              <div class="ide__tree swap">
+                <div class="tree-set">
+                  <div class="d"><span>lib/core/network/api_client.dart</span><span class="chip chip--bad">imports cart</span></div>
+                  <div class="d"><span>lib/services/payment_service.dart</span><span class="chip chip--bad">outside features/</span></div>
+                  <div class="d"><span>lib/repositories/payment_repository.dart</span><span class="chip chip--bad">only forwards</span></div>
+                  <div class="d"><span>lib/usecases/pay_usecase.dart</span><span class="chip chip--bad">one line</span></div>
+                  <div class="d"><span>lib/screens/checkout.dart</span><span class="chip chip--bad">no feature</span></div>
+                  <div class="d"><span>test/payment_test.dart</span><span class="chip chip--bad">flat tests</span></div>
+                </div>
+                <div class="tree-set">
+                  <div class="d"><span>lib/payment/payment_manager.dart</span><span class="chip chip--bad">new layout</span></div>
+                  <div class="d"><span>lib/helpers/payment_helper.dart</span><span class="chip chip--bad">grab bag</span></div>
+                  <div class="d"><span>lib/payment/payment_cubit.dart</span><span class="chip chip--bad">no tests</span></div>
+                  <div class="d"><span>lib/payment/views/checkout_view.dart</span><span class="chip chip--bad">new names</span></div>
+                  <div class="d"><span>lib/usecases/pay_usecase.dart</span><span class="chip chip--bad">one line</span></div>
+                  <div class="d"><span>lib/models/payment_status.dart</span><span class="chip chip--bad">stores .index</span></div>
+                </div>
               </div>
             </div>
           </div>
-          <div class="win" data-ui role="img" aria-label="With the skill, every session puts the payments files under lib/features/payments">
-            <div class="win__bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>with the skill</span><span class="grow"></span><span class="chip">same in every session</span></div>
-            <div class="win__pane tree" aria-hidden="true">
-              <div>lib/features/payments/presentation/screens/checkout_screen.dart</div>
-              <div>lib/features/payments/application/payments_bloc.dart</div>
-              <div>lib/features/payments/data/repositories/payments_repository.dart</div>
-              <div>lib/features/payments/data/data_sources/remote/fake_payments_remote_data_source.dart</div>
-              <div>test/features/payments/application/payments_bloc_test.dart</div>
+          <div class="ide" aria-hidden="true">
+            <div class="ide__bar"><span><i></i><i></i><i></i></span><span>with the skill</span><span class="grow"></span><span class="chip">same in every session</span></div>
+            <div class="ide__body">
+              <div class="ide__tree">
+                <div class="d"><span>lib/features/payments/</span></div>
+                <div class="d"><span>├─ presentation/screens/checkout_screen.dart</span></div>
+                <div class="d"><span>├─ application/payments_bloc.dart</span><span class="chip">state</span></div>
+                <div class="d"><span>└─ data/repositories/payments_repository.dart</span><span class="chip">caches cards</span></div>
+                <div class="d"><span>test/features/payments/…/payments_bloc_test.dart</span><span class="chip">mirrors lib/</span></div>
+              </div>
             </div>
           </div>
         </div>
@@ -426,121 +469,110 @@ h1, h2, h3 { font-weight: var(--display-weight); }
     </div>
   </section>
 
-  <!-- FEATURES: two sections of three cards, each panel plays what the feature does -->
+  <!-- FEATURES, part 1: how it learns the project -->
   <section class="section" id="features" aria-labelledby="features-h">
     <div class="wrap">
       <div class="section-head">
         <h2 id="features-h">How the skill learns your project. <span class="muted">It reads before it writes.</span></h2>
       </div>
-      <div class="fcards">
-          <article class="fcard">
-            <span class="label">Existing projects</span>
-            <h3>It follows the architecture you already have</h3>
-            <p>The agent inspects <code>lib/</code>, names the layout that's there and keeps to it. It doesn't reorganize your code to match its examples.</p>
-            <div class="fpanel" data-ui data-steps="4" data-ms="1300" role="img" aria-label="The agent scans a layer-first project, names it layer-first, and adds payment_bloc.dart to the existing blocs folder">
-              <div class="tree" aria-hidden="true">
-                <div class="scan">lib/</div>
-                <div class="scan">├─ screens/</div>
-                <div class="scan">├─ blocs/ <span class="in chip chip--accent" data-in="3">+ payment_bloc.dart</span></div>
-                <div class="scan">├─ repositories/</div>
-                <div class="scan">└─ models/</div>
-                <div><span class="in chip chip--accent" data-in="2">Detected: layer-first. Keeping it.</span></div>
-              </div>
+      <ul class="feat">
+        <li>
+          <div class="row-text"><span class="row-label">Existing projects</span><h3>It follows the architecture you already have</h3><p>The agent inspects <code>lib/</code>, names the layout that's there (layer-first, feature-first, hybrid or your own) and keeps to it. It doesn't reorganize your code to match its examples.</p></div>
+          <div class="fpanel" data-ui data-steps="4" data-ms="1300" role="img" aria-label="The agent scans a layer-first project, names it layer-first, and adds payment_bloc.dart to the existing blocs folder">
+            <div class="tree" aria-hidden="true">
+              <div class="scanrow">lib/</div>
+              <div class="scanrow">├─ screens/</div>
+              <div class="scanrow">├─ blocs/ <span class="in chip chip--new" data-in="3">+ payment_bloc.dart</span></div>
+              <div class="scanrow">├─ repositories/</div>
+              <div class="scanrow">└─ models/</div>
+              <div><span class="in chip chip--new" data-in="2">Detected: layer-first. Keeping it.</span></div>
             </div>
-          </article>
-          <article class="fcard">
-            <span class="label">New projects</span>
-            <h3>One message of questions, then it builds</h3>
-            <p>It asks for architecture, state management and navigation at once. Leave it to the agent and you get a hybrid layout, Riverpod and <code>go_router</code>.</p>
-            <div class="fpanel" data-ui data-steps="5" data-ms="1000" role="img" aria-label="The agent asks three questions in one message; the answers hybrid, Riverpod and go_router fill in, then it starts building">
-              <div aria-hidden="true">
-                <div class="ask">Three choices before I build:</div>
-                <div class="qa">
-                  <div><span>Architecture</span><b class="in" data-in="1">hybrid</b></div>
-                  <div><span>State</span><b class="in" data-in="2">Riverpod</b></div>
-                  <div><span>Navigation</span><b class="in" data-in="3">go_router</b></div>
-                </div>
-                <div style="margin-top:10px"><span class="in chip" data-in="4">Building lib/</span></div>
+          </div>
+        </li>
+        <li>
+          <div class="row-text"><span class="row-label">New projects</span><h3>One message of questions, then it builds</h3><p>It asks for architecture, state management and navigation at once. Leave it to the agent and you get a hybrid layout, Riverpod and <code>go_router</code>.</p></div>
+          <div class="fpanel" data-ui data-steps="5" data-ms="1000" role="img" aria-label="The agent asks three questions in one message; the answers hybrid, Riverpod and go_router fill in, then it starts building">
+            <div aria-hidden="true">
+              <div class="ask-line">Three choices before I build:</div>
+              <div class="qa">
+                <div><span>Architecture</span><b class="in" data-in="1">hybrid</b></div>
+                <div><span>State</span><b class="in" data-in="2">Riverpod</b></div>
+                <div><span>Navigation</span><b class="in" data-in="3">go_router</b></div>
               </div>
+              <div style="margin-top:8px"><span class="in chip" data-in="4">Building lib/</span></div>
             </div>
-          </article>
-          <article class="fcard">
-            <span class="label">Project memory</span>
-            <h3>The next session already knows the decision</h3>
-            <p>The agent writes a short “Folder architecture” section into your <code>AGENTS.md</code> or <code>CLAUDE.md</code>. A new session reads it and starts work.</p>
-            <div class="fpanel" data-ui data-steps="4" data-ms="1300" role="img" aria-label="The agent writes a folder architecture section into AGENTS.md; in a new session it reads the file and asks no questions">
-              <div aria-hidden="true">
-                <div class="code-c">AGENTS.md</div>
-                <div class="in" data-in="0">## Folder architecture</div>
-                <div class="in" data-in="1">Hybrid · Riverpod · go_router</div>
-                <div class="in" data-in="1">Features in lib/features/&lt;name&gt;/</div>
-                <div class="in code-c" data-in="2" style="margin-top:12px">── new session ──</div>
-                <div class="in" data-in="3"><span class="chip">Read AGENTS.md, 0 questions</span></div>
-              </div>
+          </div>
+        </li>
+        <li>
+          <div class="row-text"><span class="row-label">Project memory</span><h3>The next session already knows the decision</h3><p>The agent writes a short “Folder architecture” section into your <code>AGENTS.md</code> or <code>CLAUDE.md</code>. A new session reads it and starts work.</p></div>
+          <div class="fpanel" data-ui data-steps="4" data-ms="1300" role="img" aria-label="The agent writes a folder architecture section into AGENTS.md; in a new session it reads the file and asks no questions">
+            <div aria-hidden="true">
+              <div class="dim">AGENTS.md</div>
+              <div>## Folder architecture</div>
+              <div class="in" data-in="1">Hybrid · Riverpod · go_router</div>
+              <div class="in" data-in="1">Features in lib/features/&lt;name&gt;/</div>
+              <div class="in dim" data-in="2" style="margin-top:8px">── new session ──</div>
+              <div class="in" data-in="3"><span class="chip">Read AGENTS.md, 0 questions</span></div>
             </div>
-          </article>
-      </div>
+          </div>
+        </li>
+      </ul>
     </div>
   </section>
 
+  <!-- FEATURES, part 2: the rules it keeps -->
   <section class="section" id="rules" aria-labelledby="rules-h">
     <div class="wrap">
       <div class="section-head">
         <h2 id="rules-h">Rules for patterns, imports and unfinished APIs. <span class="muted">It keeps them in every feature.</span></h2>
       </div>
-      <div class="fcards">
-        <article class="fcard">
-          <span class="label">Your pattern, your names</span>
-          <h3>MVVM, MVC or Clean Architecture inside your folders</h3>
-          <p>The pattern keeps its own folder names and its own rules, inside the layout you chose.</p>
+      <ul class="feat">
+        <li>
+          <div class="row-text"><span class="row-label">Your pattern, your names</span><h3>MVVM, MVC or Clean Architecture inside your folders</h3><p>The pattern keeps its own folder names (<code>view_models/</code>, <code>controllers/</code>, <code>domain/</code>) and its own rules, inside the layout you chose.</p></div>
           <div class="fpanel" data-ui data-steps="3" data-ms="1700" data-pat-loop role="img" aria-label="The orders feature's folders under MVVM, MVC and Clean Architecture: view_models, controllers, or domain">
             <div aria-hidden="true">
               <div class="pat-tabs"><span>MVVM</span><span>MVC</span><span>Clean</span></div>
               <div class="pat-sets">
-                <div class="tree"><div>features/orders/</div><div>├─ views/</div><div>├─ <span class="new">view_models/</span></div><div>└─ data/</div></div>
-                <div class="tree"><div>features/orders/</div><div>├─ views/</div><div>├─ <span class="new">controllers/</span></div><div>└─ models/</div></div>
-                <div class="tree"><div>features/orders/</div><div>├─ presentation/</div><div>├─ <span class="new">domain/</span></div><div>└─ data/</div></div>
+                <div class="tree"><div>features/orders/</div><div>├─ views/</div><div>├─ <span class="hl">view_models/</span></div><div>└─ data/</div></div>
+                <div class="tree"><div>features/orders/</div><div>├─ views/</div><div>├─ <span class="hl">controllers/</span></div><div>└─ models/</div></div>
+                <div class="tree"><div>features/orders/</div><div>├─ presentation/</div><div>├─ <span class="hl">domain/</span></div><div>└─ data/</div></div>
               </div>
             </div>
           </div>
-        </article>
-        <article class="fcard">
-          <span class="label">Feature cycle checker</span>
-          <h3>Features stop importing each other in circles</h3>
-          <p>A bundled script, <code>check_feature_cycles.dart</code>, finds cycles before the agent says it's done. The feature that owns the workflow breaks it.</p>
+        </li>
+        <li>
+          <div class="row-text"><span class="row-label">Feature cycle checker</span><h3>Features stop importing each other in circles</h3><p>A bundled script, <code>check_feature_cycles.dart</code>, finds cycles before the agent says it's done. The feature that owns the workflow breaks it. It needs only the Dart SDK.</p></div>
           <div class="fpanel" data-ui data-steps="3" data-ms="1600" role="img" aria-label="Cart and payments import each other, a cycle; the agent moves the workflow into checkout, which imports both, and the check finds 0 cycles">
             <div aria-hidden="true">
-              <svg class="graph" viewBox="0 0 300 132">
+              <svg class="graph" viewBox="0 0 300 106">
                 <defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 8 4 0 8z" fill="context-stroke"/></marker></defs>
-                <path class="e" d="M176 34 C 214 46, 236 64, 244 90"/>
-                <path class="e e-cycle" d="M92 98 C 130 84, 170 84, 206 98"/>
-                <path class="e e-cycle" d="M206 116 C 170 130, 130 130, 92 116"/>
-                <path class="e e-new" d="M124 34 C 86 46, 64 64, 56 90"/>
-                <g class="node"><rect x="104" y="6" width="92" height="28" rx="14"/><text x="150" y="25" text-anchor="middle">checkout</text></g>
-                <g class="node"><rect x="16" y="92" width="76" height="28" rx="14"/><text x="54" y="111" text-anchor="middle">cart</text></g>
-                <g class="node"><rect x="206" y="92" width="88" height="28" rx="14"/><text x="250" y="111" text-anchor="middle">payments</text></g>
+                <path class="e" d="M176 30 C 214 40, 236 56, 244 74"/>
+                <path class="e e-cycle" d="M92 80 C 130 68, 170 68, 206 80"/>
+                <path class="e e-cycle" d="M206 96 C 170 106, 130 106, 92 96"/>
+                <path class="e e-new" d="M124 30 C 86 40, 64 56, 56 74"/>
+                <g class="node"><rect x="104" y="4" width="92" height="26" rx="13"/><text x="150" y="21" text-anchor="middle">checkout</text></g>
+                <g class="node"><rect x="16" y="76" width="76" height="26" rx="13"/><text x="54" y="93" text-anchor="middle">cart</text></g>
+                <g class="node"><rect x="206" y="76" width="88" height="26" rx="13"/><text x="250" y="93" text-anchor="middle">payments</text></g>
               </svg>
-              <div class="cyc-status"><span class="chip chip--wait">checking imports</span><span class="chip chip--bad">cycle: cart ↔ payments</span><span class="chip chip--ok">checkout owns it: 0 cycles</span></div>
+              <div class="cyc"><span class="chip chip--wait">checking imports</span><span class="chip chip--bad">cycle: cart ↔ payments</span><span class="chip chip--ok">checkout owns it: 0 cycles</span></div>
             </div>
           </div>
-        </article>
-        <article class="fcard">
-          <span class="label">Backend not ready</span>
-          <h3>Build the screens before the API exists</h3>
-          <p>The agent builds against a fake remote data source that follows the API's contract. When the backend ships, you swap in the real one in one place.</p>
+        </li>
+        <li>
+          <div class="row-text"><span class="row-label">Backend not ready</span><h3>Build the screens before the API exists</h3><p>The agent builds against a fake remote data source that follows the API's contract. When the backend ships, you swap in the real one in one place.</p></div>
           <div class="fpanel" data-ui data-steps="2" data-ms="2200" role="img" aria-label="One line changes from the fake payments data source to the API one; the screen and the repository stay unchanged">
             <div aria-hidden="true">
-              <div class="code-c">payments_providers.dart</div>
-              <div class="swapline"><span class="fake"><span class="code-k">final</span> remote = FakePaymentsRemote…();</span><span class="api"><span class="code-k">final</span> remote = ApiPaymentsRemote…();</span></div>
+              <div class="dim">payments_providers.dart</div>
+              <div class="swapline"><span class="fake"><span class="k">final</span> remote = FakePaymentsRemote…();</span><span class="api"><span class="k">final</span> remote = ApiPaymentsRemote…();</span></div>
               <div class="okrows">
-                <div><span>checkout_screen.dart</span><span class="code-c">unchanged</span></div>
-                <div><span>payments_bloc.dart</span><span class="code-c">unchanged</span></div>
-                <div><span>payments_repository.dart</span><span class="code-c">unchanged</span></div>
+                <div><span>checkout_screen.dart</span><span class="dim">unchanged</span></div>
+                <div><span>payments_bloc.dart</span><span class="dim">unchanged</span></div>
+                <div><span>payments_repository.dart</span><span class="dim">unchanged</span></div>
               </div>
             </div>
           </div>
-        </article>
-      </div>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -549,13 +581,13 @@ h1, h2, h3 { font-weight: var(--display-weight); }
     <div class="wrap">
       <div class="grid grid--top">
         <h2 class="span-5" id="structure-h">The payments feature, folder by folder</h2>
-        <p class="span-7 start-6 muted">State holders go in <code>application/</code>. Tests mirror the same paths under <code>test/</code>. Pick a folder to see what goes in it.</p>
+        <p class="span-6 start-7 muted">State holders go in <code>application/</code>. Tests mirror the same paths under <code>test/</code>. Pick a folder to see what goes in it.</p>
       </div>
       <div class="fill" data-visual style="margin-top: var(--s-7)">
-        <div class="win" data-ui data-tree>
-          <div class="win__bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>lib/features/payments</span></div>
-          <div class="win__body">
-            <div class="win__pane" role="group" aria-label="Folders in the payments feature">
+        <div class="ide" data-ui data-tree>
+          <div class="ide__bar"><span aria-hidden="true"><i></i><i></i><i></i></span><span>lib/features/payments</span></div>
+          <div class="ide__body">
+            <div class="ide__tree" role="group" aria-label="Folders in the payments feature">
               <button class="tree-btn" type="button" aria-pressed="false" data-folder="feature">payments/</button>
               <button class="tree-btn" type="button" aria-pressed="false" data-folder="presentation">├─ presentation/</button>
               <div class="tree-file">│  ├─ screens/  widgets/</div>
@@ -563,13 +595,14 @@ h1, h2, h3 { font-weight: var(--display-weight); }
               <button class="tree-btn" type="button" aria-pressed="true" data-folder="application">├─ application/</button>
               <div class="tree-file">│  └─ payments_controller.dart</div>
               <button class="tree-btn" type="button" aria-pressed="false" data-folder="data">└─ data/</button>
-              <div class="tree-file">   ├─ models/  repositories/</div>
+              <div class="tree-file">   ├─ models/</div>
+              <div class="tree-file">   ├─ repositories/</div>
               <button class="tree-btn" type="button" aria-pressed="false" data-folder="remote">   └─ data_sources/remote/</button>
               <div class="tree-file">      ├─ api_payments_remote_…</div>
               <div class="tree-file">      └─ fake_payments_remote_…</div>
             </div>
-            <div class="win__pane folder-note" aria-live="polite">
-              <p class="label" data-note-path>lib/features/payments/application/</p>
+            <div class="folder-note" aria-live="polite">
+              <p class="folder-note__path" data-note-path>lib/features/payments/application/</p>
               <h3 data-note-title>The state holders folder</h3>
               <p data-note-body>BLoCs, Cubits, providers and controllers. Whatever state management you chose, its classes live here, between the screens and the data.</p>
               <ul data-note-files><li style="--i:0">payments_controller.dart</li><li style="--i:1">payments_state.dart</li></ul>
@@ -580,142 +613,96 @@ h1, h2, h3 { font-weight: var(--display-weight); }
     </div>
   </section>
 
-  <!-- RESTRAINT: a folder appears when there are files to put in it -->
+  <!-- RESTRAINT: the statement; each folder that waits is crossed out in turn -->
   <section class="section" id="restraint" aria-labelledby="restraint-h">
     <div class="wrap">
+      <h2 class="big" id="restraint-h">Only the folders you need</h2>
       <div class="grid grid--top">
-        <div class="span-5 stack-5">
-          <h2 id="restraint-h">Only the folders your project needs</h2>
-          <p class="t-lead">A folder appears when there's a file to put in it. A repository, service or use case appears when it does real work, not when it would only pass calls along.</p>
-          <p class="muted">DDD layers and extra DI packages wait until the project needs them.</p>
-        </div>
-        <div class="span-7 start-6">
-          <div class="win" data-ui data-steps="4" data-ms="1500" role="img" aria-label="Dialog files collect in widgets; once there are several, a dialogs folder appears and they move into it. A repository that caches and merges sources is kept; one that only forwards calls is never created">
-            <div class="win__bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>features/payments/presentation</span></div>
-            <div class="win__pane" aria-hidden="true">
-              <div class="rs">
-                <div class="tree">
-                  <div>presentation/</div>
-                  <div>├─ screens/checkout_screen.dart</div>
-                  <div>└─ widgets/</div>
-                  <div>&nbsp;&nbsp;&nbsp;├─ card_tile.dart</div>
-                  <div class="in" data-in="0">&nbsp;&nbsp;&nbsp;├─ confirm_payment_dialog.dart</div>
-                  <div class="in" data-in="1">&nbsp;&nbsp;&nbsp;├─ remove_card_dialog.dart</div>
-                  <div class="in" data-in="2">&nbsp;&nbsp;&nbsp;└─ refund_dialog.dart</div>
-                </div>
-                <div class="tree">
-                  <div>presentation/</div>
-                  <div>├─ screens/checkout_screen.dart</div>
-                  <div>├─ widgets/card_tile.dart</div>
-                  <div>└─ <span class="new">dialogs/</span> <span class="chip chip--accent">new folder</span></div>
-                  <div>&nbsp;&nbsp;&nbsp;├─ confirm_payment_dialog.dart</div>
-                  <div>&nbsp;&nbsp;&nbsp;├─ remove_card_dialog.dart</div>
-                  <div>&nbsp;&nbsp;&nbsp;└─ refund_dialog.dart</div>
-                </div>
-              </div>
-              <p class="rs-note">One dialog lives in <code>widgets/</code>. Once there are enough of them, they get a folder.</p>
-              <div class="rs-rules">
-                <div class="rs-rule"><span>payments_repository.dart</span><span class="in chip" data-in="1">caches and merges two sources: kept</span></div>
-                <div class="rs-rule"><span>orders_repository.dart</span><span class="in chip chip--bad" data-in="2">only forwards calls: not created</span></div>
-              </div>
-            </div>
-          </div>
+        <p class="measure span-5">A folder appears when there's a file to put in it. A repository, service or use case appears when it does real work, not when it would only pass calls along. DDD layers and extra DI packages wait until the project needs them.</p>
+        <div class="span-6 start-7 waits-box ide" data-ui>
+          <div class="ide__bar"><span aria-hidden="true"><i></i><i></i><i></i></span><span>folders that wait</span></div>
+          <ul class="waits" data-steps="6" data-ms="850" aria-label="Folders that wait until the project needs them">
+            <li><span class="w">usecases/</span><span>until one does real work</span></li>
+            <li><span class="w">services/</span><span>until one does real work</span></li>
+            <li><span class="w">domain/</span><span>until you choose Clean Architecture</span></li>
+            <li><span class="w">dialogs/</span><span>until there are enough dialogs</span></li>
+            <li><span class="w">di/</span><span>until a DI package earns its place</span></li>
+          </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ENUMS: adding a value breaks .index, not localName -->
-  <section class="section ground-surface" id="enums" aria-labelledby="enums-h">
+  <!-- ENUMS: the code on the dark band; adding a value breaks a stored index, not a stored name -->
+  <section class="section ground-inverse" id="enums" aria-labelledby="enums-h">
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-5 stack-5">
-          <p class="label">dart-enums, the second skill</p>
+          <p class="t-label row-label">dart-enums, the second skill</p>
           <h2 id="enums-h">Enums that survive a database and an API</h2>
           <p>For any Dart code, Flutter or not. The label users see, the value you store and the value the API sends get three names: <code>displayName</code>, <code>localName</code> and <code>remoteName</code>.</p>
-          <p class="muted">It never stores <code>.index</code> or relies on <code>.name</code>. Unknown and legacy values are handled on purpose and never fall back to the first value in the list.</p>
-          <span class="cmd">npx skills add Gospel011/flutter-folder-architecture --skill dart-enums</span>
+          <p>It never stores <code>.index</code> or relies on <code>.name</code>. Unknown and legacy values are handled on purpose and never fall back to the first value in the list.</p>
+          <p class="cmd">npx skills add Gospel011/flutter-folder-architecture --skill dart-enums</p>
         </div>
-        <div class="span-7 start-6">
-          <div data-ui class="win enum-demo" data-steps="4" data-ms="1900" role="img" aria-label="A cancelled value is added at the top of OrderStatus. The order stored as index 1 now reads pending, which is wrong; the order stored as the local name shipped still reads shipped; an unknown API value becomes unknown instead of a real status">
-            <div class="win__bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>order_status.dart</span></div>
-            <div class="win__body" aria-hidden="true">
-              <div class="win__pane enum-code">
-                <div><span class="code-k">enum</span> OrderStatus {</div>
-                <div class="added">  cancelled,  <span class="code-c">// added</span></div>
-                <div>  pending,</div>
-                <div>  shipped,</div>
-                <div>  delivered,</div>
-                <div>  unknown;</div>
-                <div>}</div>
-              </div>
-              <div class="win__pane db">
-                <div class="db__row">
-                  <div class="mono">OrderStatus.shipped.displayName</div>
-                  <div class="db__val"><span>Users see</span><span class="chip chip--accent">Shipped</span></div>
-                </div>
-                <div class="db__row">
-                  <div class="mono">orders.status = 1 <span class="code-c">(.index)</span></div>
-                  <div class="db__val"><span>Reads as</span><span class="then chip">shipped</span><span class="now chip chip--bad">pending</span></div>
-                </div>
-                <div class="db__row">
-                  <div class="mono">orders.status = 'shipped' <span class="code-c">(localName)</span></div>
-                  <div class="db__val"><span>Reads as</span><span class="then chip">shipped</span><span class="now chip">shipped</span></div>
-                </div>
-                <div class="db__row in" data-in="3">
-                  <div class="mono">API sends "RETURNED" <span class="code-c">(remoteName)</span></div>
-                  <div class="db__val"><span>Reads as</span><span class="chip chip--accent">unknown, handled on purpose</span></div>
-                </div>
-              </div>
-            </div>
+        <div class="span-6 start-7 enum-box" data-ui data-steps="3" data-ms="2000" role="img" aria-label="OrderStatus gains a cancelled value at the top. An order stored by index 1 now reads pending, which is wrong; an order stored by its local name shipped still reads shipped">
+          <div class="code" aria-hidden="true"><span class="k2">enum</span> <span class="f">OrderStatus</span> {
+<span class="added">  cancelled(remoteName: <span class="s">'CANCELLED'</span>, localName: <span class="s">'cancelled'</span>),</span>  pending(remoteName: <span class="s">'PENDING'</span>, localName: <span class="s">'pending'</span>),
+  shipped(remoteName: <span class="s">'SHIPPED'</span>, localName: <span class="s">'shipped'</span>),
+  delivered(remoteName: <span class="s">'DELIVERED'</span>, localName: <span class="s">'delivered'</span>),
+  unknown(remoteName: <span class="s">''</span>, localName: <span class="s">'unknown'</span>);
+
+  <span class="k2">final</span> String remoteName; <span class="c">// what the API sends</span>
+  <span class="k2">final</span> String localName;  <span class="c">// what the database stores</span>
+
+  <span class="k2">String get</span> <span class="f">displayName</span> =&gt; <span class="k2">switch</span> (<span class="k2">this</span>) {
+<span class="added">        cancelled =&gt; <span class="s">'Cancelled'</span>,</span>        pending =&gt; <span class="s">'Pending'</span>,
+        shipped =&gt; <span class="s">'Shipped'</span>,
+        delivered =&gt; <span class="s">'Delivered'</span>,
+        unknown =&gt; <span class="s">'Unknown'</span>,
+      }; <span class="c">// what users see</span>
+
+  <span class="k2">static</span> OrderStatus <span class="f">fromRemote</span>(String? value) =&gt;
+      values.firstWhere((s) =&gt; s.remoteName == value,
+          orElse: () =&gt; unknown);
+}</div>
+          <div class="stored" aria-hidden="true">
+            <div><span class="mono">orders.status = 1 (.index)</span><span class="row"><span>Reads as</span><span class="then chip">shipped</span><span class="now chip chip--bad">pending</span></span></div>
+            <div><span class="mono">orders.status = 'shipped'</span><span class="row"><span>Reads as</span><span class="then chip">shipped</span><span class="now chip">shipped</span></span></div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- USAGE: the four prompts, typed one at a time -->
+  <!-- USAGE: four asks and what the agent did -->
   <section class="section" id="usage" aria-labelledby="usage-h">
     <div class="wrap">
-      <div class="grid grid--top" data-usage>
-        <div class="span-5 stack-5">
-          <h2 id="usage-h">Ask your agent in plain words</h2>
-          <p class="muted">There's no command to learn. The skills load when a request is about folders, features or enums.</p>
-          <div class="prompts" role="group" aria-label="Example requests">
-          <button class="prompt-btn" type="button" aria-pressed="true">Set up the folder structure for a new Flutter app.</button>
-          <button class="prompt-btn" type="button" aria-pressed="false">Add a payments feature with a bloc and a repository.</button>
-          <button class="prompt-btn" type="button" aria-pressed="false">Where should this LocationService go?</button>
-          <button class="prompt-btn" type="button" aria-pressed="false">Add a status enum to the order model and store it in the database.</button>
-          </div>
-        </div>
-        <div class="span-7 start-6"><div data-ui class="win agent" aria-live="polite">
-          <div class="win__bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>your agent</span><span class="grow"></span><span class="chip chip--accent" data-skill-name>flutter-folder-architecture</span></div>
-          <div class="win__body"><div class="win__pane">
-            <div class="agent-input"><span data-typed></span><span class="caret" aria-hidden="true"></span></div>
-            <div class="agent-out" data-out></div>
-          </div></div>
-        </div></div>
+      <div class="section-head">
+        <h2 id="usage-h">Ask your agent in plain words. <span class="muted">There's no command to learn.</span></h2>
+      </div>
+      <div class="asks">
+        <div class="ask grid"><p class="ask__q span-5">Set up the folder structure for a new Flutter app.</p><ul class="ask__out span-6 start-7" data-ui aria-label="What the agent did"><li>Asked architecture, state and navigation in one message</li><li>Created lib/app, lib/core, lib/shared and lib/features</li><li>Wrote the folder architecture to AGENTS.md</li></ul></div>
+        <div class="ask grid"><p class="ask__q span-5">Add a payments feature with a bloc and a repository.</p><ul class="ask__out span-6 start-7" data-ui aria-label="What the agent did"><li>Read AGENTS.md: hybrid, flutter_bloc</li><li>Created lib/features/payments/ with application/payments_bloc.dart</li><li>Mirrored the test under test/features/payments/</li><li>check_feature_cycles.dart: 0 cycles</li></ul></div>
+        <div class="ask grid"><p class="ask__q span-5">Where should this <code>LocationService</code> go?</p><ul class="ask__out span-6 start-7" data-ui aria-label="What the agent did"><li>It wraps the device location API: lib/core/location/</li><li>Features call it; core/ never imports a feature</li></ul></div>
+        <div class="ask grid"><p class="ask__q span-5">Add a <code>status</code> enum to the order model and store it in the database.</p><ul class="ask__out span-6 start-7" data-ui aria-label="What the agent did"><li>OrderStatus with localName and remoteName</li><li>Stored localName in the database, not .index</li><li>Unknown values from the API map to OrderStatus.unknown</li></ul></div>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="footer closing ground-surface" id="close" aria-labelledby="close-h">
+<footer class="footer closing footer--dark ground-inverse" id="close" aria-labelledby="close-h">
   <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Give your agent the map before the next feature</h2>
-        <p>Free and MIT licensed. Install for every project with <code>-g</code>, or pick agents with <code>-a claude-code -a cursor</code>.</p>
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Give your agent the map before the next feature</h2><p class="t-lead">Free and MIT licensed. Install for every project with <code>-g</code>, or pick agents with <code>-a claude-code -a cursor</code>.</p></div>
+        <button class="btn btn--primary" type="button" data-copy>Copy install command<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button>
       </div>
-      <div class="close-cmd">
-        <span class="cmd">npx skills add Gospel011/flutter-folder-architecture --skill "*"</span>
-        <button class="btn btn--primary" type="button" data-copy>Copy install command</button>
-      </div>
+      <p class="close__word" aria-hidden="true">lib/</p>
     </div>
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
-          <p class="footer__lede">Agent Skills for Flutter and Dart. Works with Claude Code, Codex, Cursor, OpenCode, Gemini CLI, GitHub Copilot, Windsurf, Cline and other agents that support Agent Skills.</p>
+          <p class="footer__lede">Agent Skills for Flutter and Dart projects.</p>
         </div>
         <div class="span-2 start-7 footer__col"><h3>Skills</h3><ul><li><a href="#features">Folder architecture</a></li><li><a href="#enums">dart-enums</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Page</h3><ul><li><a href="#structure">Structure</a></li><li><a href="#usage">Usage</a></li></ul></div>
@@ -760,6 +747,16 @@ document.querySelectorAll('[data-copy]').forEach((b) => {
   tone(); show(); setTimeout(tone, 0);
 })();
 
+/* hero: the payments files arrive one step at a time, once, after the entrance */
+(() => {
+  const hero = document.querySelector('.hero');
+  const items = [...hero.querySelectorAll('[data-hero]')];
+  const done = () => hero.classList.add('is-played');
+  if (reduce) { done(); return; }
+  for (let k = 1; k <= 5; k++) setTimeout(() => items.filter((e) => +e.dataset.hero === k).forEach((e) => e.classList.add('on')), 600 + k * 420);
+  setTimeout(done, 600 + 6 * 420);
+})();
+
 /* looping panels: data-steps="n" walks 0..n-1 while on screen; data-at lists the steps reached.
    Rests on the last step under reduced motion. Each loop has its own pause button. */
 document.querySelectorAll('[data-steps]').forEach((el) => {
@@ -774,38 +771,11 @@ document.querySelectorAll('[data-steps]').forEach((el) => {
                         : '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5h2v9H3zM7 1.5h2v9H7z" fill="currentColor"/></svg>';
   btn.innerHTML = icon(false);
   btn.addEventListener('click', () => { paused = !paused; btn.innerHTML = icon(paused); btn.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation'); run(); });
-  el.appendChild(btn);
+  (el.tagName === 'UL' ? el.closest('.waits-box') : el).appendChild(btn);
   el.addEventListener('pointerenter', () => { if (!paused) { i = 0; set(0); run(); } });
   new IntersectionObserver(([e]) => { vis = e.isIntersecting; run(); }, { threshold: 0.4 }).observe(el);
   set(0);
 });
-
-/* hero: the files fly from around the headline into their folders */
-(() => {
-  const hero = document.querySelector('.hero--fly');
-  const slots = [...hero.querySelectorAll('[data-slot]')];
-  const logs = [...hero.querySelectorAll('[data-hero-log] span')];
-  const result = hero.querySelector('[data-hero-result]');
-  const flies = [...hero.querySelectorAll('.fly')];
-  const land = (key) => {
-    hero.querySelector(`[data-slot="${key}"]`).classList.add('landed');
-    const l = hero.querySelector(`[data-for="${key}"]`); if (l) l.classList.add('on');
-  };
-  const finish = () => { logs.forEach((l) => l.classList.add('on')); slots.forEach((s) => s.classList.add('landed')); result.classList.add('on'); };
-  if (reduce || innerWidth < 1280) { finish(); return; }
-  logs[0].classList.add('on');
-  const go = () => {
-    flies.forEach((f, k) => setTimeout(() => {
-      const a = f.getBoundingClientRect(), b = hero.querySelector(`[data-slot="${f.dataset.to}"]`).getBoundingClientRect();
-      f.classList.add('go');
-      f.style.transform = `translate(${b.left - a.left}px, ${b.top - a.top + (b.height - a.height) / 2}px)`;
-      f.style.opacity = '0';
-      setTimeout(() => { land(f.dataset.to); f.style.display = "none"; }, 900);
-    }, k * 260));
-    setTimeout(() => result.classList.add('on'), flies.length * 260 + 1100);
-  };
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(go, 1500));
-})();
 
 /* structure: a folder's note */
 const notes = {
@@ -825,37 +795,6 @@ tree.addEventListener('click', (e) => {
   tree.querySelector('[data-note-body]').textContent = body;
   tree.querySelector('[data-note-files]').replaceChildren(...files.map((f, i) => { const li = document.createElement('li'); li.textContent = f; li.style.setProperty('--i', i); return li; }));
 });
-
-/* usage: type the chosen request, then show what the agent did */
-(() => {
-  const box = document.querySelector('[data-usage]');
-  const btns = [...box.querySelectorAll('.prompt-btn')];
-  const typed = box.querySelector('[data-typed]'), out = box.querySelector('[data-out]'), skill = box.querySelector('[data-skill-name]');
-  const runs = [
-    ['flutter-folder-architecture', ['Asked architecture, state and navigation in one message', 'Created lib/app, lib/core, lib/shared and lib/features', 'Wrote the folder architecture to AGENTS.md']],
-    ['flutter-folder-architecture', ['Read AGENTS.md: hybrid, flutter_bloc', 'Created lib/features/payments/ with application/payments_bloc.dart', 'Mirrored the test under test/features/payments/', 'check_feature_cycles.dart: 0 cycles']],
-    ['flutter-folder-architecture', ['It wraps the device location API: lib/core/location/', 'Features call it; core/ never imports a feature']],
-    ['dart-enums', ['OrderStatus with localName and remoteName', 'Stored localName in the database, not .index', 'Unknown values from the API map to OrderStatus.unknown']],
-  ];
-  let cur = 0, timers = [], auto = null, vis = false;
-  const clear = () => { timers.forEach(clearTimeout); timers = []; };
-  const show = (k, now) => {
-    clear(); cur = k;
-    btns.forEach((b, j) => b.setAttribute('aria-pressed', String(j === k)));
-    const text = btns[k].textContent, [name, lines] = runs[k];
-    skill.textContent = name;
-    out.replaceChildren(...lines.map((l) => Object.assign(document.createElement('span'), { textContent: l })));
-    if (reduce || now) { typed.textContent = text; out.querySelectorAll('span').forEach((s) => s.classList.add('on')); return; }
-    typed.textContent = '';
-    [...text].forEach((ch, j) => timers.push(setTimeout(() => { typed.textContent += ch; }, j * 22)));
-    const done = text.length * 22 + 300;
-    out.querySelectorAll('span').forEach((s, j) => timers.push(setTimeout(() => s.classList.add('on'), done + j * 450)));
-  };
-  const cycle = () => { clearInterval(auto); auto = null; if (vis && !reduce) auto = setInterval(() => show((cur + 1) % btns.length), 6000); };
-  btns.forEach((b, k) => b.addEventListener('click', () => { show(k); clearInterval(auto); auto = null; }));
-  new IntersectionObserver(([e]) => { vis = e.isIntersecting; cycle(); }, { threshold: 0.4 }).observe(box);
-  show(0, true);
-})();
 </script>
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>

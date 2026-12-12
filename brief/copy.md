@@ -21,7 +21,7 @@ has none. Gaps are marked `[NEED: …]`.
 
 ### Hero
 
-# Your coding agent puts Flutter files where they belong
+# Your agent puts Flutter files where they belong
 
 Your agent works out the folder architecture already in `lib/`, or asks which
 one you want, and keeps to it in every session. Two open-source Agent Skills:
@@ -126,7 +126,7 @@ Folder notes (one shows at a time; `application/` is selected first):
 
 ### Restraint
 
-## Only the folders your project needs
+## Only the folders you need
 
 A folder appears when there's a file to put in it. A repository, service or
 use case appears when it does real work, not when it would only pass calls
@@ -134,11 +134,10 @@ along.
 
 DDD layers and extra DI packages wait until the project needs them.
 
-Demo note: One dialog lives in `widgets/`. Once there are enough of them,
-they get a folder.
-
-Demo rows: `payments_repository.dart`, "caches and merges two sources:
-kept"; `orders_repository.dart`, "only forwards calls: not created".
+Demo window, "folders that wait" (each is crossed out in turn):
+`usecases/` until one does real work; `services/` until one does real work;
+`domain/` until you choose Clean Architecture; `dialogs/` until there are
+enough dialogs; `di/` until a DI package earns its place.
 
 ---
 
@@ -163,10 +162,7 @@ npx skills add Gospel011/flutter-folder-architecture --skill dart-enums
 
 ### Usage
 
-## Ask your agent in plain words
-
-There's no command to learn. The skills load when a request is about folders,
-features or enums.
+## Ask your agent in plain words. There's no command to learn.
 
 | Request | What the demo shows the agent did |
 |---|---|
@@ -190,9 +186,8 @@ npx skills add Gospel011/flutter-folder-architecture --skill "*"
 
 Primary CTA: **Copy install command**
 
-Footer line: Agent Skills for Flutter and Dart. Works with Claude Code, Codex,
-Cursor, OpenCode, Gemini CLI, GitHub Copilot, Windsurf, Cline and other agents
-that support Agent Skills.
+Footer line: Agent Skills for Flutter and Dart projects. (The agent list sits
+under the hero buttons instead.)
 
 Legal line: © 2026 Gospel011 · MIT licensed
 

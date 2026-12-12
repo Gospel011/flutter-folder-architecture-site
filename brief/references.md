@@ -4,7 +4,19 @@ Goes with [copy.md](copy.md). Nine references: four from Inspo, five from
 Awwwards (2026 nominees). Each one says which part of our page it informs.
 These are for composition and ideas. Don't copy their branding.
 
-## Direction, v2 (12 Dec 2026): "files find their place"
+## Direction, v3 (12 Dec 2026): v1's layout, plain fonts
+
+The owner went back to v1's look and dropped v2 (dark-first, Rubik). Kept from
+v1: warm paper (#f3f0e8), near-black ink, one blue (#0b5cad), the collage
+hero, ruled feature rows, the large "Only the folders you need" type moment,
+the enum code on a dark band, and the dark footer with "lib/". Changed: no
+serif and no fancy fonts, so Instrument Sans for headings and text plus
+JetBrains Mono for paths; a warm dark theme that follows the system, with a
+system/dark/light button; every panel plays what it explains (files landing,
+two sessions, the six feature loops, struck-out folders, the enum index
+shift). No phone action bar.
+
+## Direction, v2 (12 Dec 2026, superseded by v3): "files find their place"
 
 Replaces v1 ("the map of `lib/`", warm paper and an editorial serif). After
 the first mock the brief changed:
